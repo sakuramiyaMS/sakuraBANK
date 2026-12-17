@@ -1,0 +1,1136 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>🌸 さくらBANK│申請ページ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#fff8fa; --card:#ffffff; --ink:#3d2430; --sub:#8b6476; --line:#f7d5e1;
+--pink:#e75480; --pink-soft:#fdeef3; --pink-deep:#b82555;
+--purple:#4a2a6d; --purple2:#6d3b8a; --purple-soft:#f3eafa;
+--gold:#b8860b; --gold-soft:#fdf6e0; --ok:#1e7e53;
+--shadow:0 6px 24px rgba(216,27,96,.07);
+--r:20px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+margin:0; background:var(--bg); color:var(--ink);
+font-family:"Noto Sans JP",system-ui,sans-serif; font-size:15.5px; line-height:1.65;
+padding-bottom:calc(124px + env(safe-area-inset-bottom,0px));
+-webkit-tap-highlight-color:transparent;
+}
+h1,h2,h3,.maru{font-family:"Zen Maru Gothic","Noto Sans JP",sans-serif}
+button{font:inherit; cursor:pointer; touch-action:manipulation; min-height:44px}
+input,textarea{
+font:inherit; width:100%; background:#fff; color:var(--ink);
+border:1.5px solid #ecc6d4; border-radius:14px; padding:12px 14px; font-size:16px;
+}
+input:focus,textarea:focus{outline:none; border-color:var(--pink); box-shadow:0 0 0 3px rgba(231,84,128,.16)}
+.wrap{max-width:680px; margin:0 auto; padding:0 18px}
+
+/* Sticky nav */
+.topbar{
+position:sticky; top:0; z-index:40;
+background:rgba(255,248,250,.92); backdrop-filter:blur(10px);
+border-bottom:1px solid var(--line);
+}
+.topbar-in{
+max-width:680px; margin:0 auto; padding:8px 16px;
+display:flex; align-items:center; justify-content:space-between; gap:8px;
+}
+.brand-mini{font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:15px; color:var(--pink-deep); white-space:nowrap}
+.nav{display:flex; gap:4px; overflow-x:auto; scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{
+text-decoration:none; color:var(--sub); font-size:13px; font-weight:700;
+padding:6px 10px; border-radius:999px; white-space:nowrap;
+}
+.nav a:hover,.nav a:active{background:var(--pink-soft); color:var(--pink-deep)}
+
+/* Hero */
+.hero{
+margin:16px 0 22px; padding:24px 20px 22px; border-radius:26px; text-align:center;
+background:
+radial-gradient(240px 140px at 14% 0%, rgba(255,183,206,.45), transparent 70%),
+radial-gradient(260px 160px at 90% 10%, rgba(214,194,247,.38), transparent 70%),
+linear-gradient(160deg,#fff 0%,#fff0f5 100%);
+border:1px solid var(--line); box-shadow:var(--shadow); position:relative; overflow:hidden;
+}
+.title-with-crest{
+display:inline-flex; align-items:center; justify-content:center; gap:8px; margin:0 0 6px; flex-wrap:wrap;
+}
+.necklace-inline{
+width:34px; height:34px; border-radius:10px; flex-shrink:0;
+background:linear-gradient(135deg, rgba(255,214,229,.55), rgba(214,194,247,.45));
+backdrop-filter:blur(8px);
+border:1.5px solid rgba(212,163,115,.65);
+box-shadow:inset 0 1px 3px rgba(255,255,255,.85), 0 2px 8px rgba(168,120,195,.16);
+display:inline-flex; align-items:center; justify-content:center;
+}
+.pill{
+display:inline-block; background:#fff; border:1px solid var(--line); color:var(--pink-deep);
+font-size:11.5px; font-weight:700; padding:3px 10px; border-radius:999px; white-space:nowrap;
+}
+.pill.live{border-color:#a7f3d0; background:#ecfdf5; color:#047857}
+.hero h1{margin:0; font-size:23px; line-height:1.2; font-weight:900; letter-spacing:.02em; white-space:nowrap}
+.hero p{margin:0 auto 14px; color:var(--sub); font-size:14px; max-width:30em}
+.currencies{display:grid; grid-template-columns:1fr 1fr; gap:12px; text-align:left}
+.cur-card{
+background:rgba(255,255,255,.92); border:1px solid var(--line); border-radius:18px; padding:17px 16px;
+position:relative; overflow:hidden; min-height:142px; display:flex; flex-direction:column; justify-content:center;
+}
+.cur-card.ylp{background:linear-gradient(145deg,#3f225c,#5d337e); color:#fff; border-color:transparent}
+.cur-card b,.cur-card span{position:relative; z-index:2}
+.cur-card b{display:block; font-size:16.5px; margin-bottom:7px}
+.cur-card span{display:block; font-size:13.5px; opacity:.92; line-height:1.6}
+.cur-sakura{
+position:absolute; right:-6px; bottom:-8px; width:72px; height:72px;
+z-index:1; pointer-events:none;
+}
+
+/* Sections & Cards */
+section{margin:24px 0; scroll-margin-top:58px}
+.sec-head{display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin:0 2px 10px}
+.sec-head h2{margin:0; font-size:18px; font-weight:900; letter-spacing:.02em; white-space:nowrap}
+.sec-head .hint{font-size:12.5px; color:var(--sub); white-space:nowrap}
+.card{
+background:var(--card); border:1px solid var(--line); border-radius:var(--r);
+padding:20px 18px; box-shadow:var(--shadow);
+}
+.field{margin-bottom:13px}
+.field:last-child{margin-bottom:0}
+label.lbl{display:block; font-weight:700; font-size:14px; margin-bottom:5px}
+.req-tag{
+display:inline-block; background:var(--pink-soft); color:var(--pink-deep);
+font-size:11px; font-weight:700; padding:1px 7px; border-radius:999px; margin-left:6px; vertical-align:1px;
+}
+.opt-tag{background:#f3edf0; color:var(--sub)}
+.help{font-size:12.5px; color:var(--sub); margin:5px 0 0}
+
+/* Tap option buttons */
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:11px}
+.opt-btn{
+position:relative; text-align:left; background:#fff; border:1.5px solid var(--line);
+border-radius:16px; padding:12px 12px 11px; color:var(--ink);
+display:flex; flex-direction:column; gap:3px; transition:transform .08s, border-color .15s, background .15s;
+}
+.opt-btn:active{transform:scale(.98)}
+.opt-btn .amt-row{display:flex; align-items:center; justify-content:space-between; gap:4px}
+.opt-btn .amt{
+display:inline-block; font-family:"Zen Maru Gothic",sans-serif; font-weight:900;
+font-size:13px; color:var(--pink-deep); background:var(--pink-soft);
+padding:2px 8px; border-radius:999px; align-self:flex-start;
+}
+.opt-btn .amt.ylp{background:var(--purple-soft); color:var(--purple)}
+.opt-btn b{font-size:14.5px; line-height:1.35; margin-top:2px}
+.opt-btn .sub-t{font-size:12px; color:var(--sub); line-height:1.35}
+.opt-btn.picked{border-color:var(--pink); background:#fff5f8; box-shadow:0 3px 12px rgba(231,84,128,.14)}
+.count-pill{
+background:var(--pink); color:#fff; font-size:11.5px; font-weight:900;
+padding:1px 7px; border-radius:999px; display:none;
+}
+.opt-btn.picked .count-pill{display:inline-block}
+
+/* Stars */
+.stars{display:grid; grid-template-columns:repeat(5,1fr); gap:7px}
+.star-btn{
+background:#fff; border:1.5px solid var(--line); border-radius:15px; padding:10px 4px;
+text-align:center; display:flex; flex-direction:column; align-items:center; gap:2px;
+color:var(--ink);
+}
+.star-btn:active{transform:scale(.97)}
+.star-btn.picked{border-color:var(--gold); background:var(--gold-soft)}
+.star-btn .st{font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:15px; color:#9c6b00}
+.star-btn .sa{font-size:11.5px; font-weight:700; color:var(--sub)}
+.star-btn .sc{font-size:11px; font-weight:900; color:var(--pink-deep); min-height:15px}
+
+/* Tokuten rows */
+.row-list{display:flex; flex-direction:column; gap:8px}
+.row-btn{
+display:flex; align-items:center; justify-content:space-between; gap:10px;
+background:#fff; border:1.5px solid var(--line); border-radius:15px; padding:12px 13px;
+text-align:left; color:var(--ink);
+}
+.row-btn:active{transform:scale(.99)}
+.row-btn.picked{border-color:var(--pink); background:#fff5f8}
+.row-btn .rb-main b{display:block; font-size:15px}
+.row-btn .rb-main span{display:block; font-size:12.5px; color:var(--sub)}
+.price{
+font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:14.5px;
+white-space:nowrap; padding:4px 10px; border-radius:999px; background:#f7eff2; color:var(--ink);
+}
+.price.ylp{background:var(--purple-soft); color:var(--purple)}
+.price.plus{background:#e7f7ef; color:var(--ok)}
+
+/* Exchange */
+.flow{
+display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:8px;
+background:linear-gradient(135deg,#faf4ff,#fff4f8); border:1px solid #e6d5f5;
+border-radius:16px; padding:12px; text-align:center; margin-bottom:12px;
+}
+.flow b{display:block; font-size:14.5px}
+.flow span{font-size:12px; color:var(--sub)}
+.flow .arrow{font-size:20px; font-weight:900; color:var(--purple2)}
+.notice{
+background:#f9f4fc; border-left:3.5px solid var(--purple2); border-radius:10px;
+padding:10px 12px; font-size:13px; color:#4b3563; margin-bottom:12px;
+}
+.notice ul{margin:4px 0 0; padding-left:18px}
+.preview-box{
+background:var(--pink-soft); border-radius:14px; padding:11px 14px;
+display:flex; align-items:center; justify-content:space-between; font-weight:700; margin:10px 0 12px;
+}
+.preview-box b{font-family:"Zen Maru Gothic",sans-serif; font-size:18px; color:var(--pink-deep)}
+
+/* Buttons */
+.btn{
+display:inline-flex; align-items:center; justify-content:center; gap:6px;
+border:0; border-radius:999px; padding:13px 18px; font-weight:900; font-size:15.5px;
+font-family:"Zen Maru Gothic","Noto Sans JP",sans-serif; width:100%;
+transition:transform .08s, opacity .15s;
+}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:linear-gradient(120deg,#f06292,#d81b60); color:#fff; box-shadow:0 6px 18px rgba(216,27,96,.24)}
+.btn-purple{background:linear-gradient(120deg,var(--purple2),var(--purple)); color:#fff; box-shadow:0 6px 18px rgba(74,42,109,.22)}
+.btn-soft{background:var(--pink-soft); color:var(--pink-deep)}
+.btn-sm{padding:8px 13px; font-size:13.5px; min-height:38px; width:auto}
+.btn-ghost{background:transparent; border:1.5px solid var(--line); color:var(--sub)}
+
+/* Segmented */
+.seg{display:flex; background:#f7ebf0; border-radius:999px; padding:4px; gap:4px}
+.seg button{
+flex:1; border:0; background:transparent; color:var(--sub); border-radius:999px;
+font-size:14px; font-weight:700; min-height:40px; padding:6px 8px;
+}
+.seg button[aria-pressed=true]{background:#fff; color:var(--ink); box-shadow:0 2px 8px rgba(0,0,0,.07)}
+
+/* Cart Bar */
+.cartbar{
+position:fixed; left:0; right:0; bottom:0; z-index:45;
+background:rgba(255,255,255,.96); backdrop-filter:blur(10px);
+border-top:1.5px solid var(--line);
+padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));
+box-shadow:0 -6px 22px rgba(61,36,48,.08);
+}
+.cartbar-in{max-width:680px; margin:0 auto; display:flex; align-items:center; gap:10px}
+.cart-sum{flex:1; min-width:0}
+.cart-sum b{display:block; font-size:14.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.cart-sum span{display:block; font-size:12.5px; color:var(--sub); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.cartbar .btn-primary{width:auto; padding:12px 18px; white-space:nowrap; flex-shrink:0}
+
+/* Modal / Sheet */
+.overlay{
+position:fixed; inset:0; background:rgba(36,18,28,.52); z-index:60;
+display:none; align-items:flex-end; justify-content:center; padding:0;
+}
+.overlay.show{display:flex}
+.sheet{
+background:#fff; width:100%; max-width:680px; border-radius:26px 26px 0 0;
+max-height:88dvh; overflow-y:auto; padding:18px 16px calc(22px + env(safe-area-inset-bottom,0px));
+box-shadow:0 -10px 30px rgba(0,0,0,.18);
+}
+@media(min-width:680px){
+.overlay{align-items:center; padding:16px}
+.sheet{border-radius:26px}
+}
+.sheet-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:12px}
+.sheet-head h3{margin:0; font-size:18px; font-weight:900}
+.cart-item{
+display:flex; align-items:center; justify-content:space-between; gap:8px;
+padding:10px 0; border-bottom:1px solid var(--line);
+}
+.cart-item:last-child{border-bottom:0}
+.ci-info b{display:block; font-size:14.5px}
+.ci-info span{font-size:12.5px; color:var(--sub)}
+.qty{display:flex; align-items:center; gap:6px; flex-shrink:0}
+.qty button{
+width:34px; height:34px; min-height:34px; border-radius:50%; border:1.5px solid var(--line);
+background:#fff; font-weight:900; padding:0; color:var(--ink);
+}
+.qty b{min-width:20px; text-align:center; font-size:15px}
+.totals{
+background:var(--pink-soft); border-radius:16px; padding:12px 14px; margin:12px 0;
+display:flex; justify-content:space-between; gap:10px; font-weight:900;
+}
+
+/* Sent Confirmation Card */
+.sent-box{
+margin-top:14px; border-radius:18px; background:#ecfdf5; border:1.5px solid #6ee7b7;
+padding:14px; text-align:center; display:none;
+}
+.sent-box.show{display:block}
+.sent-box b{display:block; font-size:16px; color:#065f46; margin-bottom:4px}
+.sent-box p{margin:0; font-size:13px; color:#047857}
+
+/* Balance Wallet */
+.wallet{
+display:none; margin-top:14px; border-radius:22px; overflow:hidden;
+border:1.5px solid #e9b9cc;
+background:
+radial-gradient(220px 120px at 95% 0%, rgba(214,194,247,.38), transparent 70%),
+linear-gradient(155deg,#fff 0%,#fff2f7 100%);
+padding:16px;
+}
+.wallet.show{display:block}
+.w-top{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px}
+.w-name{font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:18px}
+.w-badge{font-size:11.5px; font-weight:700; background:#fff; border:1px solid var(--line); padding:3px 10px; border-radius:999px; color:var(--pink-deep)}
+.w-grid{display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-bottom:12px}
+.w-bal{background:#fff; border:1px solid var(--line); border-radius:16px; padding:12px}
+.w-bal.ylp{background:linear-gradient(145deg,#432463,#633787); color:#fff; border-color:transparent}
+.w-bal span{display:block; font-size:12px; opacity:.85}
+.w-bal b{display:block; font-family:"Zen Maru Gothic",sans-serif; font-size:23px; font-weight:900; margin-top:2px}
+.w-bal b small{font-size:13px; margin-left:3px}
+.prog{background:#fff; border:1px solid var(--line); border-radius:14px; padding:11px 12px}
+.prog-head{display:flex; justify-content:space-between; font-size:13px; font-weight:700; margin-bottom:6px}
+.bar{height:10px; background:#f5dde6; border-radius:999px; overflow:hidden}
+.bar i{display:block; height:100%; background:linear-gradient(90deg,#f48fb1,#d81b60); border-radius:999px; width:0%}
+.w-meta{margin:10px 0 0; font-size:12.5px; color:var(--sub)}
+.w-reqs{margin-top:10px; border-top:1px dashed var(--line); padding-top:10px}
+.w-reqs h4{margin:0 0 6px; font-size:13px; color:var(--ink)}
+.w-req-row{display:flex; justify-content:space-between; align-items:center; font-size:12.5px; padding:4px 0; border-bottom:1px solid rgba(247,213,225,.5)}
+.w-req-row:last-child{border-bottom:0}
+.st-tag{font-size:11px; font-weight:900; padding:1px 7px; border-radius:999px}
+.st-wait{background:#fef3c7; color:#b45309}
+.st-ok{background:#d1fae5; color:#065f46}
+.st-ng{background:#ffe4e6; color:#be123c}
+
+/* Rule table */
+table.rtbl{width:100%; border-collapse:collapse; font-size:14px}
+table.rtbl th,table.rtbl td{padding:9px 8px; border-bottom:1px solid var(--line); text-align:left}
+table.rtbl th{font-size:12.5px; color:var(--sub); font-weight:700}
+table.rtbl tr:last-child td{border-bottom:0}
+td.amt-c{text-align:right; font-family:"Zen Maru Gothic",sans-serif; font-weight:900; white-space:nowrap; color:var(--pink-deep)}
+td.amt-c.ylp{color:var(--purple)}
+td.amt-c.minus{color:var(--ink)}
+
+/* Toast */
+.toast{
+position:fixed; top:56px; left:50%; transform:translateX(-50%) translateY(-8px);
+background:#3d2430; color:#fff; padding:9px 16px; border-radius:999px;
+font-size:13.5px; font-weight:700; opacity:0; pointer-events:none;
+transition:opacity .18s, transform .18s; z-index:80; max-width:92vw; text-align:center;
+}
+.toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+<div class="topbar-in">
+<div class="brand-mini">🌸 さくらBANK</div>
+<nav class="nav" aria-label="ページ内メニュー">
+<a href="#apply">申請</a>
+<a href="#tokuten">特典</a>
+<a href="#exchange">両替</a>
+<a href="#balance">残高確認</a>
+<a href="#rules">ルール</a>
+</nav>
+</div>
+</header>
+
+<main class="wrap">
+<div class="hero">
+<div class="title-with-crest">
+<!-- 双子専用紋章 誕生石ネックレス枠（タイトル左横サイズ） -->
+<span class="necklace-inline" aria-hidden="true">
+<svg width="28" height="28" viewBox="0 0 64 64" fill="none">
+<defs>
+<linearGradient id="goldChainGrad" x1="14" y1="10" x2="50" y2="54" gradientUnits="userSpaceOnUse">
+<stop offset="0%" stop-color="#dfb27a"/>
+<stop offset="50%" stop-color="#c68d4e"/>
+<stop offset="100%" stop-color="#dfb27a"/>
+</linearGradient>
+<linearGradient id="rubyDropGrad" x1="27" y1="30" x2="37" y2="48" gradientUnits="userSpaceOnUse">
+<stop offset="0%" stop-color="#ff6b9d"/>
+<stop offset="50%" stop-color="#d81b5b"/>
+<stop offset="100%" stop-color="#8c0e3b"/>
+</linearGradient>
+<radialGradient id="lavenderPearlGrad" cx="35%" cy="35%" r="65%">
+<stop offset="0%" stop-color="#efe6ff"/>
+<stop offset="55%" stop-color="#b69df8"/>
+<stop offset="100%" stop-color="#7c62c9"/>
+</radialGradient>
+<radialGradient id="pinkPearlGrad" cx="35%" cy="35%" r="65%">
+<stop offset="0%" stop-color="#ffe6f0"/>
+<stop offset="55%" stop-color="#f472a8"/>
+<stop offset="100%" stop-color="#c22968"/>
+</radialGradient>
+</defs>
+<path d="M18 11 C20 22, 26 26.5, 32 26.5 C38 26.5, 44 22, 46 11" stroke="url(#goldChainGrad)" stroke-width="1.5" stroke-dasharray="1.8 1.2" stroke-linecap="round"/>
+<path d="M29.2 27.5 L32 23.8 L34.8 27.5 Z" fill="#fffaf5" stroke="url(#goldChainGrad)" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M20.5 36.2 C17.2 35.8, 17.2 39.2, 19.3 39.5 C17.2 39.8, 17.2 43.2, 20.5 42.8" stroke="url(#goldChainGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M43.5 36.2 C46.8 35.8, 46.8 39.2, 44.7 39.5 C46.8 39.8, 46.8 43.2, 43.5 42.8" stroke="url(#goldChainGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="32" y1="51.2" x2="32" y2="54.2" stroke="url(#goldChainGrad)" stroke-width="2.1" stroke-linecap="round"/>
+<circle cx="32" cy="39.5" r="11.8" fill="#ffffff" stroke="url(#goldChainGrad)" stroke-width="2.1"/>
+<circle cx="32" cy="39.5" r="9.3" fill="none" stroke="#d49b58" stroke-width="1" stroke-dasharray="1.6 1.6"/>
+<circle cx="25.2" cy="40.2" r="2.2" fill="url(#lavenderPearlGrad)"/>
+<circle cx="38.8" cy="40.2" r="2.2" fill="url(#pinkPearlGrad)"/>
+<path d="M32 32.8 C32 32.8, 36.8 38.4, 36.8 41.8 C36.8 44.6, 34.7 46.8, 32 46.8 C29.3 46.8, 27.2 44.6, 27.2 41.8 C27.2 38.4, 32 32.8, 32 32.8 Z" fill="url(#rubyDropGrad)"/>
+<ellipse cx="30.6" cy="39.6" rx="1.05" ry="2.2" transform="rotate(-14 30.6 39.6)" fill="rgba(255,255,255,0.85)"/>
+</svg>
+</span>
+<h1>さくらBANK</h1>
+<span class="pill" id="connPill">🌸 接続中...</span>
+</div>
+<p style="font-family:'Zen Maru Gothic',sans-serif;font-weight:900;font-size:15px;color:var(--pink-deep);letter-spacing:.06em;margin:0 auto 14px">ツムメイト WALLET</p>
+<div class="currencies">
+<div class="cur-card">
+<b>🌸 さくらルピ（SLp）</b>
+<span>入室・星特典・ギフト応援などで貯まり、特典交換に使える通常ルピ</span>
+<svg class="cur-sakura" viewBox="0 0 100 100" fill="rgba(184,37,85,0.11)" aria-hidden="true">
+<path d="M50 47 C43 34 39 20 45 9 L50 16 L55 9 C61 20 57 34 50 47 Z"/>
+<path d="M50 47 C43 34 39 20 45 9 L50 16 L55 9 C61 20 57 34 50 47 Z" transform="rotate(72 50 50)"/>
+<path d="M50 47 C43 34 39 20 45 9 L50 16 L55 9 C61 20 57 34 50 47 Z" transform="rotate(144 50 50)"/>
+<path d="M50 47 C43 34 39 20 45 9 L50 16 L55 9 C61 20 57 34 50 47 Z" transform="rotate(216 50 50)"/>
+<path d="M50 47 C43 34 39 20 45 9 L50 16 L55 9 C61 20 57 34 50 47 Z" transform="rotate(288 50 50)"/>
+<circle cx="50" cy="50" r="4.5"/>
+</svg>
+</div>
+<div class="cur-card ylp">
+<b>🌙 夜桜ルピ（YLp）</b>
+<span>プラ日・誕生日・ラスランなど特別な応援で貯まる上位ルピ（1 YLp = 3 SLp）</span>
+<svg class="cur-sakura" viewBox="0 0 100 100" fill="rgba(255,255,255,0.16)" aria-hidden="true">
+<path d="M50 47 C43 34 39 20 45 9 L50 16 L55 9 C61 20 57 34 50 47 Z"/>
+<path d="M50 47 C43 34 39 20 45 9 L50 16 L55 9 C61 20 57 34 50 47 Z" transform="rotate(72 50 50)"/>
+<path d="M50 47 C43 34 39 20 45 9 L50 16 L55 9 C61 20 57 34 50 47 Z" transform="rotate(144 50 50)"/>
+<path d="M50 47 C43 34 39 20 45 9 L50 16 L55 9 C61 20 57 34 50 47 Z" transform="rotate(216 50 50)"/>
+<path d="M50 47 C43 34 39 20 45 9 L50 16 L55 9 C61 20 57 34 50 47 Z" transform="rotate(288 50 50)"/>
+<circle cx="50" cy="50" r="4.5"/>
+</svg>
+</div>
+</div>
+</div>
+
+<!-- ① 名前入力 -->
+<section id="apply">
+<div class="sec-head"><h2>① あなたの表示名</h2><span class="hint">入力すると次回から自動保存</span></div>
+<div class="card">
+<div class="field">
+<label class="lbl" for="userName">IRIAMの表示名<span class="req-tag">必須</span></label>
+<input id="userName" type="text" autocomplete="name" placeholder="例：桜餅 りん">
+<p class="help">みくしきが残高を付ける名前です。IRIAMで使っている名前をそのまま入れてね。</p>
+</div>
+<div class="field">
+<label class="lbl" for="commonMemo">共通ひとことメモ<span class="req-tag opt-tag">任意</span></label>
+<input id="commonMemo" type="text" placeholder="例：今日の配信、楽しかったです！">
+<p class="help">選んだ申請すべてに一緒に入ります。空欄でも大丈夫です。</p>
+</div>
+</div>
+</section>
+
+<!-- ② クイック報告 -->
+<section>
+<div class="sec-head"><h2>② クイック報告</h2><span class="hint">タップで申請リストに追加（複数OK）</span></div>
+<div class="grid2" id="quickGrid"></div>
+</section>
+
+<!-- 星特典 -->
+<section>
+<div class="card">
+<div class="sec-head" style="margin-bottom:6px"><h2 style="font-size:17px">星特典</h2><span class="hint">通常さくらルピ</span></div>
+<p class="help" style="margin:0 0 10px">IRIAMで星を獲得したら、星の数に合わせて選んでね（タップでリストに追加）。</p>
+<div class="stars" id="starGrid"></div>
+</div>
+</section>
+
+<!-- 特典交換 -->
+<section id="tokuten">
+<div class="sec-head"><h2>特典交換</h2><span class="hint">タップで申請リストに追加</span></div>
+<div class="card">
+<div class="row-list" id="tokutenRows"></div>
+<p class="help" style="margin-top:10px">残高が足りているかは、承認のときにみくしきが確認します。足りない場合は交換できないことがあります。</p>
+</div>
+</section>
+
+<!-- 両替 -->
+<section id="exchange">
+<div class="sec-head"><h2>夜桜ルピ → さくらルピ両替</h2><span class="hint" id="exchangeRateHint">開花レート 1 YLp = 3 SLp</span></div>
+<div class="card">
+<div class="flow">
+<div><b>夜桜ルピ（YLp）</b><span>手持ちのYLpから減算</span></div>
+<div class="arrow">→</div>
+<div><b>さくらルピ（SLp）</b><span>変換後のSLpを加算</span></div>
+</div>
+<div class="notice">
+<b>両替の前に読んでね。</b>
+<ul>
+<li>両替は <b>YLp → SLp の片方向のみ</b>です。さくらルピから夜桜ルピへは戻せません。</li>
+<li>夜桜特別特典は 1 YLp で交換できますが、一度両替すると 3 SLp になります。</li>
+</ul>
+</div>
+<div class="field">
+<label class="lbl" for="exQty">変換する夜桜ルピ数（YLp）</label>
+<input id="exQty" type="number" inputmode="numeric" min="1" step="1" placeholder="例：1">
+</div>
+<div class="preview-box">
+<span>変換後の受取予定</span>
+<b id="exPreview">0 SLp</b>
+</div>
+<button type="button" class="btn btn-purple" id="addExBtn">両替を申請リストに追加する</button>
+</div>
+</section>
+
+<!-- 自由申請 -->
+<section id="free">
+<div class="sec-head"><h2>自由申請</h2><span class="hint">ボタンにない内容はこちら</span></div>
+<div class="card">
+<div class="field">
+<label class="lbl">申請の種類</label>
+<div class="seg" id="freeKindSeg" role="group" aria-label="申請の種類">
+<button type="button" data-v="獲得（増額）" aria-pressed="true">＋ ルピ獲得申請</button>
+<button type="button" data-v="特典交換（利用）" aria-pressed="false">－ 特典利用・消費</button>
+</div>
+</div>
+<div class="field">
+<label class="lbl">ルピの種類</label>
+<div class="seg" id="freeCurSeg" role="group" aria-label="ルピの種類">
+<button type="button" data-v="SLp" aria-pressed="true">🌸 さくらルピ（SLp）</button>
+<button type="button" data-v="YLp" aria-pressed="false">🌙 夜桜ルピ（YLp）</button>
+</div>
+</div>
+<div class="field">
+<label class="lbl" for="freeQty">数量（1以上の整数）</label>
+<input id="freeQty" type="number" inputmode="numeric" min="1" step="1" placeholder="例：200">
+</div>
+<div class="field">
+<label class="lbl" for="freeMemo">申請理由メモ<span class="req-tag">必須</span></label>
+<input id="freeMemo" type="text" placeholder="例：〇〇企画の勝利ボーナス分">
+</div>
+<button type="button" class="btn btn-soft" id="addFreeBtn">この内容で申請リストに追加する</button>
+</div>
+</section>
+
+<!-- 残高確認（リアルタイムWALLET） -->
+<section id="balance">
+<div class="sec-head"><h2>残高確認（ツムメイト WALLET）</h2><span class="hint">リアルタイム反映</span></div>
+<div class="card">
+<div class="field">
+<label class="lbl" for="balanceNameInput">IRIAMの表示名を入れて残高を見る</label>
+<input id="balanceNameInput" type="text" placeholder="例：桜餅 りん">
+<p class="help">上の「① あなたの表示名」を入れると自動でここにも入ります🌸</p>
+</div>
+<button type="button" class="btn btn-primary" id="showWalletBtn">ツムメイト WALLETを表示する</button>
+
+<div class="wallet" id="walletCard" aria-live="polite">
+<div class="w-top">
+<div class="w-name" id="wName">-</div>
+<span class="w-badge">ツムメイト WALLET</span>
+</div>
+<div class="w-grid">
+<div class="w-bal">
+<span>🌸 さくらルピ</span>
+<b id="wSlp">0<small>SLp</small></b>
+</div>
+<div class="w-bal ylp">
+<span>🌙 夜桜ルピ</span>
+<b id="wYlp">0<small>YLp</small></b>
+</div>
+</div>
+<div class="prog">
+<div class="prog-head"><span id="wGoalLabel">次の特典まで</span><span id="wGoalRemain">-</span></div>
+<div class="bar"><i id="wGoalBar"></i></div>
+</div>
+<p class="w-meta" id="wUpdated"></p>
+<div class="w-reqs" id="wReqHistoryWrap"></div>
+</div>
+</div>
+</section>
+
+<!-- ルール・獲得一覧 -->
+<section id="rules">
+<div class="sec-head"><h2>ルール・獲得一覧</h2><span class="hint">確認用</span></div>
+<div class="card">
+<h3 style="margin:0 0 6px;font-size:15.5px">獲得できるルピ</h3>
+<table class="rtbl"><tbody id="earnTable"></tbody></table>
+
+<h3 style="margin:16px 0 6px;font-size:15.5px">星特典（通常さくらルピ）</h3>
+<table class="rtbl"><tbody id="starTable"></tbody></table>
+
+<h3 style="margin:16px 0 6px;font-size:15.5px">特典の必要ルピ</h3>
+<table class="rtbl"><tbody id="priceTable"></tbody></table>
+
+<h3 style="margin:16px 0 6px;font-size:15.5px">運用ルール</h3>
+<ul style="margin:0;padding-left:18px;font-size:14px;color:var(--sub)">
+<li>各項目をタップして申請リストにまとめ、一度に送信できます。</li>
+<li>送信した申請はそのままみくしきの管理ページに届き、承認後にツムメイト WALLETへ反映されます。</li>
+<li>夜桜ルピからさくらルピへの両替は <b>1 YLp = 3 SLp</b> の片方向のみです。</li>
+<li>ルピや特典は外部の金銭・換金とは一切関係のない配信内ポイントです。</li>
+</ul>
+</div>
+</section>
+</main>
+
+<!-- Sticky Cart Bar -->
+<div class="cartbar">
+<div class="cartbar-in">
+<div class="cart-sum" id="openCartArea" style="cursor:pointer">
+<b id="cartTitle">申請リスト：0件</b>
+<span id="cartSub">上の項目をタップして追加してね</span>
+</div>
+<button type="button" class="btn btn-primary" id="openCartBtn">確認して送信</button>
+</div>
+</div>
+
+<!-- Cart & Direct Submit Sheet -->
+<div class="overlay" id="cartOverlay" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+<div class="sheet">
+<div class="sheet-head">
+<h3 id="sheetTitle">申請内容の確認・送信</h3>
+<button type="button" class="btn btn-ghost btn-sm" id="closeCartBtn">閉じる</button>
+</div>
+<div id="cartList"></div>
+<div class="totals" id="cartTotals" style="display:none">
+<span id="totSlp">さくらルピ計：0 SLp</span>
+<span id="totYlp">夜桜ルピ計：0 YLp</span>
+</div>
+<div id="cartActions" style="display:none">
+<button type="button" class="btn btn-primary" id="submitDirectBtn">🌸 みくしきに申請を送信する</button>
+<button type="button" class="btn btn-ghost btn-sm" id="clearCartBtn" style="margin-top:8px;width:100%">リストを空にする</button>
+</div>
+<div class="sent-box" id="sentBox">
+<b>🌸 申請を送信しました！</b>
+<p id="sentDetail">みくしきが承認すると残高に反映されます。残高確認からも状況が見られます。</p>
+</div>
+</div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+import { getFirestore, collection, addDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyB7lOJSD5WxrgJ2Sd-QVrbYZScmzdbyIOo",
+  authDomain: "sakurabank9.firebaseapp.com",
+  projectId: "sakurabank9",
+  storageBucket: "sakurabank9.firebasestorage.app",
+  messagingSenderId: "689812046037",
+  appId: "1:689812046037:web:5c31a2561739ec8e47e25c",
+  measurementId: "G-YJ1YF529NH"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const USERS_COL = collection(db, "sakura_bank_users");
+const REQUESTS_COL = collection(db, "sakura_bank_requests");
+const SETTINGS_COL = collection(db, "sakura_bank_settings");
+
+let cloudUsers = [];
+let cloudRequests = [];
+let cloudSettings = { rate: 3 };
+
+let QUICK = [
+  { id:"q1", label:"入室したよ！", sub:"配信を見に来た報告", amount:100, cur:"SLp" },
+  { id:"q2", label:"ギフト応援！", sub:"枠盛り上げ報告", amount:300, cur:"SLp" },
+  { id:"q3", label:"拡散シェア！", sub:"タグ・ポスト報告", amount:200, cur:"SLp" },
+  { id:"q4", label:"プラ日・ランクアップ！", sub:"大事な日の応援報告", amount:1, cur:"YLp" },
+  { id:"q5", label:"誕生日・誕生日枠お祝い！", sub:"特別な日のお祝い報告", amount:1, cur:"YLp" },
+  { id:"q6", label:"ガチイベ・ラスラン！", sub:"イベント最終日の応援報告", amount:1, cur:"YLp" }
+];
+let STARS = [
+  { id:"s1", star:1, amount:100 },
+  { id:"s2", star:2, amount:200 },
+  { id:"s3", star:3, amount:500 },
+  { id:"s4", star:4, amount:1000 },
+  { id:"s5", star:5, amount:1000 }
+];
+let TOKUTEN = [
+  { id:"t1", label:"アイコンリング", sub:"特典交換", amount:-300, cur:"SLp" },
+  { id:"t2", label:"ボイス・歌唱", sub:"特典交換", amount:-500, cur:"SLp" },
+  { id:"t3", label:"アイコン作成", sub:"特典交換", amount:-1500, cur:"SLp" },
+  { id:"t4", label:"夜桜特別特典", sub:"夜桜ルピ専用の特別特典", amount:-1, cur:"YLp" },
+  { id:"t5", label:"企画ボーナス", sub:"企画でもらえるボーナス", amount:200, cur:"SLp" }
+];
+let WALLET_TOKUTEN = [
+  { label:"アイコンリング", price:300, cur:"SLp" },
+  { label:"ボイス・歌唱", price:500, cur:"SLp" },
+  { label:"アイコン作成", price:1500, cur:"SLp" },
+  { label:"夜桜特別特典", price:1, cur:"YLp" }
+];
+
+var cart = [];
+var freeKind = "獲得（増額）";
+var freeCur = "SLp";
+var NAME_KEY = "sakura_bank_my_name_v1";
+
+function $(id){ return document.getElementById(id); }
+function fmt(n){ return Number(n).toLocaleString("ja-JP"); }
+function amtText(amount, cur){
+  var sign = amount > 0 ? "+" : "";
+  return sign + fmt(amount) + " " + cur;
+}
+function pad(n){ return (n<10?"0":"") + n; }
+function nowStr(){
+  var d = new Date();
+  return d.getFullYear()+"/"+pad(d.getMonth()+1)+"/"+pad(d.getDate())+" "+pad(d.getHours())+":"+pad(d.getMinutes());
+}
+function reqId(){
+  var d = new Date();
+  var r = Math.random().toString(36).slice(2,6).toUpperCase();
+  return "SB-"+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+"-"+r;
+}
+function toast(msg){
+  var t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(function(){ t.classList.remove("show"); }, 2300);
+}
+
+/* Realtime Firestore Subscriptions */
+onSnapshot(USERS_COL, (snap) => {
+  const pill = $("connPill");
+  pill.textContent = "● リアルタイム接続中";
+  pill.classList.add("live");
+  cloudUsers = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  const savedName = $("balanceNameInput").value.trim() || $("userName").value.trim();
+  if (savedName && $("walletCard").classList.contains("show")) {
+    renderWalletByName(savedName, false);
+  }
+}, (err) => {
+  console.error(err);
+  $("connPill").textContent = "⚠️ 接続待機中";
+});
+
+onSnapshot(REQUESTS_COL, (snap) => {
+  cloudRequests = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  const savedName = $("balanceNameInput").value.trim() || $("userName").value.trim();
+  if (savedName && $("walletCard").classList.contains("show")) {
+    renderWalletByName(savedName, false);
+  }
+}, (err) => console.error(err));
+
+onSnapshot(SETTINGS_COL, (snap) => {
+  snap.docs.forEach(d => {
+    if (d.id === "main") {
+      const data = d.data();
+      if (data.rate) cloudSettings.rate = Number(data.rate) || 3;
+      if (Array.isArray(data.quick) && data.quick.length) {
+        QUICK = data.quick.map((q, i) => ({
+          id: q.id || ("q" + i),
+          label: q.label,
+          sub: q.sub || "",
+          amount: Number(q.amount) || 0,
+          cur: q.cur || "SLp"
+        }));
+      }
+      if (Array.isArray(data.stars) && data.stars.length) {
+        STARS = data.stars.map((s, i) => ({
+          id: "s" + (s.star || (i + 1)),
+          star: s.star || (i + 1),
+          amount: Number(s.amount) || 0
+        }));
+      }
+      if (Array.isArray(data.tokuten)) {
+        TOKUTEN = data.tokuten.map((t, i) => ({
+          id: t.id || ("t" + i),
+          label: t.label,
+          sub: t.sub || (Number(t.amount) < 0 ? "特典交換" : "ボーナス"),
+          amount: Number(t.amount) || 0,
+          cur: t.cur || "SLp"
+        }));
+        WALLET_TOKUTEN = TOKUTEN.filter(t => t.amount < 0).map(t => ({
+          label: t.label,
+          price: Math.abs(t.amount),
+          cur: t.cur
+        }));
+      }
+      if ($("exchangeRateHint")) {
+        $("exchangeRateHint").textContent = "開花レート 1 YLp = " + cloudSettings.rate + " SLp";
+      }
+      renderDynamicMenus();
+      updatePreview();
+      if ($("walletCard").classList.contains("show")) {
+        renderWalletByName($("balanceNameInput").value.trim(), false);
+      }
+    }
+  });
+}, (err) => console.error(err));
+
+/* Saved name */
+try {
+  var saved = localStorage.getItem(NAME_KEY);
+  if (saved) {
+    $("userName").value = saved;
+    $("balanceNameInput").value = saved;
+  }
+} catch(e) {}
+
+$("userName").addEventListener("input", function(){
+  var v = $("userName").value;
+  try { localStorage.setItem(NAME_KEY, v); } catch(e) {}
+  if (!$("balanceNameInput").dataset.edited) {
+    $("balanceNameInput").value = v;
+  }
+});
+$("balanceNameInput").addEventListener("input", function(){
+  $("balanceNameInput").dataset.edited = "1";
+});
+
+/* Build option buttons & rule tables (dynamic) */
+function addRow(tbody, name, amount, cur){
+  var tr = document.createElement("tr");
+  var td1 = document.createElement("td"); td1.textContent = name;
+  var td2 = document.createElement("td");
+  td2.className = "amt-c" + (amount < 0 ? " minus" : "") + (cur === "YLp" ? " ylp" : "");
+  td2.textContent = amtText(amount, cur);
+  tr.appendChild(td1); tr.appendChild(td2); tbody.appendChild(tr);
+}
+
+function renderDynamicMenus(){
+  var quickGrid = $("quickGrid");
+  quickGrid.innerHTML = "";
+  QUICK.forEach(function(q){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "opt-btn"; b.setAttribute("data-key", q.id);
+    b.innerHTML = '<div class="amt-row"><span class="count-pill"></span><span class="amt' + (q.cur === "YLp" ? " ylp" : "") + '">' + amtText(q.amount, q.cur) + '</span></div>' +
+      '<b></b><span class="sub-t"></span>';
+    b.querySelector("b").textContent = q.label;
+    b.querySelector(".sub-t").textContent = q.sub || "";
+    b.addEventListener("click", function(){
+      addToCart({ key: q.id, category: "クイック報告", label: q.label, cur: q.cur, amount: q.amount });
+    });
+    quickGrid.appendChild(b);
+  });
+
+  var starGrid = $("starGrid");
+  starGrid.innerHTML = "";
+  STARS.forEach(function(s){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "star-btn"; b.setAttribute("data-key", s.id);
+    b.innerHTML = '<span class="st">☆' + s.star + '</span><span class="sa">+' + fmt(s.amount) + ' SLp</span><span class="sc"></span>';
+    b.addEventListener("click", function(){
+      addToCart({ key: s.id, category: "星特典", label: "☆" + s.star, cur: "SLp", amount: s.amount });
+    });
+    starGrid.appendChild(b);
+  });
+
+  var tokutenRows = $("tokutenRows");
+  tokutenRows.innerHTML = "";
+  TOKUTEN.forEach(function(t){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "row-btn"; b.setAttribute("data-key", t.id);
+    var cls = t.amount > 0 ? "price plus" : (t.cur === "YLp" ? "price ylp" : "price");
+    b.innerHTML = '<span class="rb-main"><b></b><span></span></span><span class="' + cls + '">' + amtText(t.amount, t.cur) + "</span>";
+    b.querySelector("b").textContent = t.label;
+    b.querySelector(".rb-main span").textContent = t.sub || "";
+    b.addEventListener("click", function(){
+      addToCart({ key: t.id, category: t.amount > 0 ? "企画ボーナス" : "特典交換", label: t.label, cur: t.cur, amount: t.amount });
+    });
+    tokutenRows.appendChild(b);
+  });
+
+  var earn = $("earnTable");
+  earn.innerHTML = "";
+  QUICK.forEach(function(q){ addRow(earn, q.label, q.amount, q.cur); });
+  TOKUTEN.filter(function(t){ return t.amount > 0; }).forEach(function(t){ addRow(earn, t.label, t.amount, t.cur); });
+
+  var starT = $("starTable");
+  starT.innerHTML = "";
+  STARS.forEach(function(s){ addRow(starT, "☆" + s.star, s.amount, "SLp"); });
+
+  var priceT = $("priceTable");
+  priceT.innerHTML = "";
+  TOKUTEN.filter(function(t){ return t.amount < 0; }).forEach(function(t){ addRow(priceT, t.label, t.amount, t.cur); });
+
+  renderCart();
+}
+
+renderDynamicMenus();
+
+/* Exchange */
+var exQty = $("exQty");
+var exPreview = $("exPreview");
+function updatePreview(){
+  var n = parseInt(exQty.value, 10);
+  var r = cloudSettings.rate || 3;
+  exPreview.textContent = (!isNaN(n) && n >= 1) ? fmt(n * r) + " SLp" : "0 SLp";
+}
+exQty.addEventListener("input", updatePreview);
+$("addExBtn").addEventListener("click", function(){
+  var n = parseInt(exQty.value, 10);
+  if (isNaN(n) || n < 1) { toast("1以上の整数を入力してください"); exQty.focus(); return; }
+  var r = cloudSettings.rate || 3;
+  var got = n * r;
+  addToCart({
+    key: "ex-" + n + "-" + r,
+    category: "両替",
+    label: "夜桜→さくら両替（" + fmt(n) + " YLp → " + fmt(got) + " SLp）",
+    cur: "YLp→SLp",
+    amount: got,
+    ylpUsed: n,
+    slpGot: got,
+    memoNote: "開花レート 1 YLp = " + r + " SLp"
+  });
+  exQty.value = "";
+  updatePreview();
+});
+
+/* Free form */
+function wireSeg(groupId, onChange){
+  var box = $(groupId);
+  box.addEventListener("click", function(e){
+    var btn = e.target.closest("button");
+    if (!btn) return;
+    box.querySelectorAll("button").forEach(function(b){ b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+    onChange(btn.getAttribute("data-v"));
+  });
+}
+wireSeg("freeKindSeg", function(v){ freeKind = v; });
+wireSeg("freeCurSeg", function(v){ freeCur = v; });
+
+$("addFreeBtn").addEventListener("click", function(){
+  var n = parseInt($("freeQty").value, 10);
+  var memo = $("freeMemo").value.trim();
+  if (isNaN(n) || n < 1) { toast("数量は1以上の整数を入れてね"); $("freeQty").focus(); return; }
+  if (!memo) { toast("申請理由メモを入力してね"); $("freeMemo").focus(); return; }
+  var signed = freeKind.indexOf("利用") !== -1 ? -n : n;
+  addToCart({
+    key: "free-" + Date.now(),
+    category: "自由申請（" + freeKind + "）",
+    label: memo,
+    cur: freeCur,
+    amount: signed,
+    memoNote: memo
+  });
+  $("freeQty").value = "";
+  $("freeMemo").value = "";
+});
+
+/* Cart management */
+function addToCart(item){
+  $("sentBox").classList.remove("show");
+  var found = cart.find(function(c){ return c.key === item.key && item.key.indexOf("free-") !== 0; });
+  if (found) { found.qty += 1; }
+  else { item.qty = 1; cart.push(item); }
+  renderCart();
+  toast("追加：" + item.label);
+}
+
+function renderCart(){
+  var totalCount = cart.reduce(function(s, c){ return s + c.qty; }, 0);
+  var slpSum = 0, ylpSum = 0;
+  cart.forEach(function(c){
+    if (c.cur === "YLp→SLp") { ylpSum -= c.ylpUsed * c.qty; slpSum += c.slpGot * c.qty; }
+    else if (c.cur === "SLp") { slpSum += c.amount * c.qty; }
+    else if (c.cur === "YLp") { ylpSum += c.amount * c.qty; }
+  });
+
+  $("cartTitle").textContent = "申請リスト：" + totalCount + "件";
+  if (totalCount === 0) {
+    $("cartSub").textContent = "上の項目をタップして追加してね";
+  } else {
+    var parts = [];
+    if (slpSum !== 0) parts.push("SLp " + (slpSum > 0 ? "+" : "") + fmt(slpSum));
+    if (ylpSum !== 0) parts.push("YLp " + (ylpSum > 0 ? "+" : "") + fmt(ylpSum));
+    $("cartSub").textContent = parts.length ? parts.join(" ／ ") : "内容を確認して送信できます";
+  }
+
+  document.querySelectorAll("[data-key]").forEach(function(el){
+    var k = el.getAttribute("data-key");
+    var found = cart.find(function(c){ return c.key === k; });
+    el.classList.toggle("picked", !!found);
+    var pill = el.querySelector(".count-pill");
+    if (pill) pill.textContent = found ? "×" + found.qty : "";
+    var sc = el.querySelector(".sc");
+    if (sc) sc.textContent = found ? "×" + found.qty : "";
+  });
+
+  var list = $("cartList");
+  list.innerHTML = "";
+  if (cart.length === 0) {
+    list.innerHTML = '<p style="color:var(--sub);font-size:14px;text-align:center;padding:18px 0">まだ何も選ばれていません。上のボタンから選んでね🌸</p>';
+    $("cartTotals").style.display = "none";
+    $("cartActions").style.display = "none";
+    return;
+  }
+  $("cartTotals").style.display = "flex";
+  $("cartActions").style.display = "block";
+  $("totSlp").textContent = "さくらルピ計：" + (slpSum > 0 ? "+" : "") + fmt(slpSum) + " SLp";
+  $("totYlp").textContent = "夜桜ルピ計：" + (ylpSum > 0 ? "+" : "") + fmt(ylpSum) + " YLp";
+
+  cart.forEach(function(c, idx){
+    var row = document.createElement("div");
+    row.className = "cart-item";
+    var unitTxt = c.cur === "YLp→SLp"
+      ? "-" + fmt(c.ylpUsed * c.qty) + " YLp → +" + fmt(c.slpGot * c.qty) + " SLp"
+      : amtText(c.amount * c.qty, c.cur);
+    row.innerHTML = '<div class="ci-info"><b></b><span></span></div>' +
+      '<div class="qty"><button type="button" aria-label="減らす">－</button><b></b><button type="button" aria-label="増やす">＋</button></div>';
+    row.querySelector("b").textContent = c.label;
+    row.querySelector("span").textContent = c.category + " ｜ " + unitTxt;
+    var btns = row.querySelectorAll("button");
+    row.querySelector(".qty b").textContent = c.qty;
+    btns[0].addEventListener("click", function(){
+      c.qty -= 1;
+      if (c.qty <= 0) cart.splice(idx, 1);
+      renderCart();
+    });
+    btns[1].addEventListener("click", function(){
+      c.qty += 1;
+      renderCart();
+    });
+    list.appendChild(row);
+  });
+}
+
+function openCart(){
+  renderCart();
+  $("cartOverlay").classList.add("show");
+}
+function closeCart(){ $("cartOverlay").classList.remove("show"); }
+$("openCartBtn").addEventListener("click", openCart);
+$("openCartArea").addEventListener("click", openCart);
+$("closeCartBtn").addEventListener("click", closeCart);
+$("cartOverlay").addEventListener("click", function(e){ if (e.target === $("cartOverlay")) closeCart(); });
+$("clearCartBtn").addEventListener("click", function(){ cart = []; renderCart(); toast("リストを空にしました"); });
+
+/* Direct Send to Firebase Firestore */
+$("submitDirectBtn").addEventListener("click", async function(){
+  var name = $("userName").value.trim();
+  if (!name) {
+    closeCart();
+    toast("先に「① あなたの表示名」を入力してね！");
+    $("userName").focus();
+    return;
+  }
+  if (cart.length === 0) { toast("申請内容を選んでね"); return; }
+
+  const btn = $("submitDirectBtn");
+  btn.disabled = true;
+  btn.textContent = "送信中...";
+
+  try {
+    var memoCommon = $("commonMemo").value.trim();
+    var dt = nowStr();
+    var batchId = reqId();
+    var sentCount = 0;
+
+    for (const c of cart) {
+      for (let i = 0; i < c.qty; i++) {
+        let slpDelta = 0;
+        let ylpDelta = 0;
+        if (c.cur === "YLp→SLp") {
+          ylpDelta = -c.ylpUsed;
+          slpDelta = c.slpGot;
+        } else if (c.cur === "SLp") {
+          slpDelta = c.amount;
+        } else if (c.cur === "YLp") {
+          ylpDelta = c.amount;
+        }
+        const memoParts = [];
+        if (c.memoNote) memoParts.push(c.memoNote);
+        if (memoCommon) memoParts.push(memoCommon);
+
+        await addDoc(REQUESTS_COL, {
+          reqId: batchId,
+          name: name,
+          kind: c.label,
+          category: c.category,
+          slpDelta: slpDelta,
+          ylpDelta: ylpDelta,
+          memo: memoParts.join(" / "),
+          date: dt,
+          createdAt: Date.now(),
+          status: "pending"
+        });
+        sentCount++;
+      }
+    }
+
+    $("balanceNameInput").value = name;
+    cart = [];
+    renderCart();
+    $("sentDetail").textContent = name + " さんの申請（" + sentCount + "件）をみくしきに送信しました！";
+    $("sentBox").classList.add("show");
+    toast("🌸 みくしきに申請を送信しました！");
+    renderWalletByName(name, false);
+  } catch (err) {
+    console.error(err);
+    toast("送信エラーが発生しました。通信環境を確認してね。");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "🌸 みくしきに申請を送信する";
+  }
+});
+
+/* Balance Wallet Lookup (Realtime from Cloud) */
+function renderWalletByName(name, showMissingToast){
+  if (!name) {
+    if (showMissingToast) toast("IRIAMの表示名を入力してね");
+    return;
+  }
+  const user = cloudUsers.find(u => (u.name || "").trim() === name);
+  const myReqs = cloudRequests
+    .filter(r => (r.name || "").trim() === name)
+    .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))
+    .slice(0, 6);
+
+  if (!user && myReqs.length === 0) {
+    if (showMissingToast) toast("まだ「" + name + "」さんの記録が見つかりません（申請すると表示されます）");
+    return;
+  }
+
+  const slp = user ? (user.slp || 0) : 0;
+  const ylp = user ? (user.ylp || 0) : 0;
+  const updated = user ? (user.updatedAt || "最新") : "初回申請待ち";
+
+  $("wName").textContent = name;
+  $("wSlp").innerHTML = fmt(slp) + "<small>SLp</small>";
+  $("wYlp").innerHTML = fmt(ylp) + "<small>YLp</small>";
+
+  const slpGoals = WALLET_TOKUTEN.filter(t => t.cur === "SLp").sort((a, b) => a.price - b.price);
+  const nextGoal = slpGoals.find(g => slp < g.price);
+  const ylpGoal = WALLET_TOKUTEN.find(t => t.cur === "YLp");
+
+  if (nextGoal) {
+    const pct = Math.max(0, Math.min(100, Math.round((slp / nextGoal.price) * 100)));
+    $("wGoalLabel").textContent = "次の特典「" + nextGoal.label + "」まで";
+    $("wGoalRemain").textContent = "あと " + fmt(nextGoal.price - slp) + " SLp";
+    $("wGoalBar").style.width = pct + "%";
+  } else if (ylpGoal && ylp < ylpGoal.price) {
+    const pctY = Math.max(0, Math.min(100, Math.round((ylp / ylpGoal.price) * 100)));
+    $("wGoalLabel").textContent = "「" + ylpGoal.label + "」まで";
+    $("wGoalRemain").textContent = "あと " + fmt(ylpGoal.price - ylp) + " YLp";
+    $("wGoalBar").style.width = pctY + "%";
+  } else {
+    $("wGoalLabel").textContent = "交換目標クリア！";
+    $("wGoalRemain").textContent = "すべての特典と交換できます🌸";
+    $("wGoalBar").style.width = "100%";
+  }
+
+  $("wUpdated").textContent = "残高更新：" + updated;
+
+  const reqWrap = $("wReqHistoryWrap");
+  if (myReqs.length > 0) {
+    let html = "<h4>最近の申請状況</h4>";
+    myReqs.forEach(r => {
+      const stCls = r.status === "approved" ? "st-ok" : (r.status === "rejected" ? "st-ng" : "st-wait");
+      const stTxt = r.status === "approved" ? "承認済" : (r.status === "rejected" ? "却下" : "承認待ち");
+      const deltaTxt = r.ylpDelta ? ((r.ylpDelta > 0 ? "+" : "") + r.ylpDelta + " YLp") : ((r.slpDelta > 0 ? "+" : "") + fmt(r.slpDelta) + " SLp");
+      html += `<div class="w-req-row"><span>${r.kind}（${deltaTxt}）</span><span class="st-tag ${stCls}">${stTxt}</span></div>`;
+    });
+    reqWrap.innerHTML = html;
+  } else {
+    reqWrap.innerHTML = "";
+  }
+
+  $("walletCard").classList.add("show");
+}
+
+$("showWalletBtn").addEventListener("click", function(){
+  const name = $("balanceNameInput").value.trim() || $("userName").value.trim();
+  $("balanceNameInput").value = name;
+  renderWalletByName(name, true);
+});
+</script>
+</body>
+</html>
