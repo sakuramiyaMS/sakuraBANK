@@ -1,0 +1,1466 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>🌸 さくらBANK│管理</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#160f14; --card:#22171e; --card2:#2b1d26; --ink:#fff4f8; --sub:#c8aeb9; --line:#3e2a36;
+--pink:#f06292; --pink-soft:rgba(240,98,146,.16); --magenta:#d81b60;
+--purple:#5e3582; --purple2:#7e4ba8; --purple-soft:rgba(126,75,168,.24);
+--ok:#34d399; --warn:#fbbf24; --danger:#fb7185;
+--r:18px;
+}
+*{box-sizing:border-box}
+body{
+margin:0; background:var(--bg); color:var(--ink);
+font-family:"Noto Sans JP",system-ui,sans-serif; font-size:15px; line-height:1.6;
+padding-bottom:calc(32px + env(safe-area-inset-bottom,0px));
+}
+h1,h2,h3,.maru{font-family:"Zen Maru Gothic","Noto Sans JP",sans-serif}
+button{font:inherit; cursor:pointer; min-height:44px}
+input,select,textarea{
+font:inherit; width:100%; background:#140d12; color:var(--ink);
+border:1.5px solid var(--line); border-radius:12px; padding:11px 13px; font-size:15px;
+}
+input:focus,select:focus,textarea:focus{outline:none; border-color:var(--pink)}
+.wrap{max-width:680px; margin:0 auto; padding:14px 12px 48px}
+
+/* Header & Nav */
+header{
+background:var(--card); border:1px solid var(--line); border-radius:20px;
+padding:14px 16px; margin-bottom:12px; display:flex; align-items:center; justify-content:space-between; gap:10px;
+}
+header h1{margin:0; font-size:19px; font-weight:900; white-space:nowrap}
+header p{margin:3px 0 0; font-size:12px; color:var(--sub)}
+.cloud-badge{
+font-size:11px; font-weight:900; padding:4px 10px; border-radius:999px;
+background:rgba(52,211,153,.16); color:var(--ok); border:1px solid rgba(52,211,153,.4);
+white-space:nowrap;
+}
+.cloud-badge.wait{background:rgba(251,191,36,.15); color:var(--warn); border-color:rgba(251,191,36,.4)}
+
+.tabs{
+display:grid; grid-template-columns:repeat(5,1fr); gap:6px;
+position:sticky; top:0; z-index:30; background:rgba(22,15,20,.94);
+backdrop-filter:blur(8px); padding:8px 0 10px;
+}
+.tab{
+border:1px solid var(--line); background:var(--card); color:var(--sub);
+border-radius:999px; padding:8px 4px; font-size:13px; font-weight:800;
+position:relative; white-space:nowrap;
+}
+.tab.active{background:var(--pink); color:#1a0d14; border-color:var(--pink)}
+.tab .badge{
+position:absolute; top:-5px; right:-2px; background:var(--magenta); color:#fff;
+font-size:10px; font-weight:900; padding:1px 6px; border-radius:999px;
+}
+
+/* Cards & Grid */
+.card{
+background:var(--card); border:1px solid var(--line); border-radius:var(--r);
+padding:16px 14px; margin-bottom:12px;
+}
+.card h2{margin:0 0 6px; font-size:16.5px; font-weight:900; white-space:nowrap}
+.card>.desc{margin:0 0 12px; font-size:12.5px; color:var(--sub)}
+.dash{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px}
+.stat{
+background:var(--card); border:1px solid var(--line); border-radius:var(--r);
+padding:13px 14px;
+}
+.stat.ylp{background:linear-gradient(145deg,#331e47,#231530); border-color:#533470}
+.stat span{display:block; font-size:12px; color:var(--sub); font-weight:700}
+.stat b{display:block; font-size:24px; font-weight:900; font-family:"Zen Maru Gothic",sans-serif; margin-top:2px}
+.stat.slp b{color:var(--pink)}
+.stat.ylp b{color:#e9d5ff}
+.stat small{font-size:12px; margin-left:3px; font-weight:800}
+
+/* Buttons */
+.btn{
+display:inline-flex; align-items:center; justify-content:center; gap:6px;
+border:0; border-radius:999px; padding:12px 16px; font-weight:900; font-size:14.5px;
+font-family:"Zen Maru Gothic",sans-serif; width:100%;
+}
+.btn-primary{background:linear-gradient(120deg,#ec407a,var(--magenta)); color:#fff}
+.btn-purple{background:linear-gradient(120deg,var(--purple2),var(--purple)); color:#fff}
+.btn-soft{background:var(--card2); color:var(--ink); border:1px solid var(--line)}
+.btn-sm{padding:7px 12px; font-size:12.5px; min-height:36px; width:auto}
+.btn-danger{background:rgba(251,113,133,.15); color:var(--danger); border:1px solid rgba(251,113,133,.4)}
+.row{display:flex; gap:8px; align-items:center}
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:8px}
+
+/* Listener list */
+.listener-item{
+background:var(--card2); border:1px solid var(--line); border-radius:14px;
+padding:12px; margin-bottom:8px;
+}
+.listener-top{display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px}
+.rank-badge{
+display:inline-flex; align-items:center; justify-content:center;
+min-width:26px; height:26px; border-radius:999px; font-size:12px; font-weight:900;
+background:var(--pink-soft); color:var(--pink); margin-right:6px;
+}
+.rank-badge.top{background:#fbbf24; color:#261700}
+.l-name{font-weight:900; font-size:15.5px; word-break:break-all}
+.l-bals{display:flex; gap:10px; font-size:14px; font-weight:900; margin-bottom:8px}
+.l-slp{color:var(--pink)}
+.l-ylp{color:#d8b4fe}
+.l-actions{display:flex; gap:6px; flex-wrap:wrap}
+
+/* Segmented */
+.seg{display:flex; background:#140d12; border:1px solid var(--line); border-radius:999px; padding:3px; gap:3px}
+.seg button{
+flex:1; border:0; background:transparent; color:var(--sub); border-radius:999px;
+font-size:13px; font-weight:800; min-height:38px; padding:6px;
+}
+.seg button[aria-pressed=true]{background:var(--pink); color:#1a0d14}
+.seg.purple button[aria-pressed=true]{background:var(--purple2); color:#fff}
+
+/* Quick & Preset chips */
+.opt-btn{
+background:var(--card2); border:1px solid var(--line); border-radius:14px;
+padding:10px 11px; text-align:left; color:var(--ink);
+display:flex; flex-direction:column; gap:3px;
+}
+.opt-btn:active{transform:scale(.98)}
+.opt-btn .tag{font-size:11.5px; font-weight:900; color:var(--pink)}
+.opt-btn .tag.ylp{color:#d8b4fe}
+.opt-btn .tag.minus{color:var(--sub)}
+.opt-btn b{font-size:13.5px; line-height:1.35}
+
+/* Pending & History */
+.user-group{
+background:var(--card2); border:1.5px solid #4e3343; border-radius:16px;
+padding:12px; margin-bottom:12px;
+}
+.user-group-head{
+display:flex; justify-content:space-between; align-items:center; gap:8px;
+padding-bottom:8px; margin-bottom:8px; border-bottom:1px dashed var(--line);
+}
+.req-box{
+background:#1b1218; border:1px solid var(--line); border-radius:12px;
+padding:10px; margin-bottom:8px;
+}
+.req-box:last-child{margin-bottom:0}
+.req-head{display:flex; justify-content:space-between; align-items:baseline; gap:8px; margin-bottom:3px}
+.req-amt{font-weight:900; font-size:14.5px; color:var(--pink)}
+.req-amt.ylp{color:#d8b4fe}
+.req-amt.minus{color:var(--danger)}
+.req-meta{font-size:12px; color:var(--sub); line-height:1.5; margin-bottom:8px}
+
+.hist-item{
+border-bottom:1px solid var(--line); padding:10px 0;
+display:flex; justify-content:space-between; align-items:flex-start; gap:8px; font-size:13px;
+}
+.hist-item:last-child{border-bottom:0}
+.field{margin-bottom:12px}
+label.lbl{display:block; font-size:12.5px; font-weight:800; color:var(--sub); margin-bottom:5px}
+.preview{
+background:#140d12; border:1px dashed var(--line); border-radius:12px;
+padding:10px 12px; font-size:13px; margin:10px 0; display:flex; justify-content:space-between;
+}
+.warn-box{
+background:var(--purple-soft); border:1px solid #6b4391; border-radius:12px;
+padding:10px 12px; font-size:12.5px; color:#f3e8ff; margin-bottom:10px; line-height:1.55;
+}
+.hidden{display:none!important}
+
+/* Modal & Toast */
+.overlay{
+position:fixed; inset:0; background:rgba(0,0,0,.68); z-index:80;
+display:none; align-items:flex-end; justify-content:center;
+}
+.overlay.show{display:flex}
+.sheet{
+background:var(--card); border:1px solid var(--line); width:100%; max-width:640px;
+border-radius:22px 22px 0 0; padding:20px 16px calc(20px + env(safe-area-inset-bottom,0px));
+max-height:90dvh; overflow-y:auto;
+}
+@media(min-width:640px){.overlay{align-items:center; padding:16px}.sheet{border-radius:22px}}
+.sheet h3{margin:0 0 6px; font-size:18px; text-align:center}
+.confirm-rows{background:#140d12; border-radius:14px; padding:6px 14px; margin:12px 0}
+.crow{display:flex; justify-content:space-between; gap:12px; padding:9px 0; border-bottom:1px dashed var(--line); font-size:14px}
+.crow:last-child{border-bottom:0}
+.crow span:first-child{color:var(--sub); font-weight:700}
+.crow span:last-child{font-weight:900; text-align:right; word-break:break-all}
+
+.toast{
+position:fixed; top:14px; left:50%; transform:translateX(-50%) translateY(-16px);
+background:#fff4f8; color:#1f1118; padding:9px 16px; border-radius:999px;
+font-size:13px; font-weight:900; opacity:0; pointer-events:none; transition:.2s; z-index:100;
+box-shadow:0 6px 20px rgba(0,0,0,.4); max-width:92vw; text-align:center;
+}
+.toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div id="toast" class="toast"></div>
+
+<div class="wrap">
+  <header>
+    <div>
+      <h1>🌸 さくらBANK│管理</h1>
+      <p>みくしき専用（リアルタイム同期・一括承認対応）</p>
+    </div>
+    <span class="cloud-badge wait" id="cloudBadge">接続中...</span>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="pending" type="button">申請<span id="pendingBadge" class="badge hidden">0</span></button>
+    <button class="tab" data-tab="home" type="button">残高一覧</button>
+    <button class="tab" data-tab="grant" type="button">付与・交換</button>
+    <button class="tab" data-tab="history" type="button">履歴</button>
+    <button class="tab" data-tab="settings" type="button">設定</button>
+  </nav>
+
+  <!-- 申請承認（リアルタイム受信＆一括承認） -->
+  <section id="tab-pending">
+    <div class="dash">
+      <div class="stat"><span>承認待ちの申請</span><b id="statPending">0<small>件</small></b></div>
+      <div class="stat"><span>登録リスナー</span><b id="statUsers">0<small>人</small></b></div>
+      <div class="stat slp"><span>🌸 さくラピ合計</span><b id="statSlp">0<small>SLp</small></b></div>
+      <div class="stat ylp"><span>🌙 よざくラピ合計</span><b id="statYlp">0<small>YLp</small></b></div>
+    </div>
+
+    <div class="card">
+      <h2>📥 リスナー申請の承認（<span id="pendingListCount">0</span>件）</h2>
+      <p class="desc">リスナーページから送信された申請がリアルタイムで届きます。ボタン1つで全員分まとめて承認できます。</p>
+      <button id="approveAllBtn" class="btn btn-primary" type="button" style="margin-bottom:12px">✨ 承認待ちをすべて一括承認する</button>
+      <div id="pendingList"></div>
+    </div>
+  </section>
+
+  <!-- リスナー残高一覧 -->
+  <section id="tab-home" class="hidden">
+    <div class="card">
+      <h2>リスナー管理・残高一覧</h2>
+      <p class="desc">承認するとリスナーの「ツムメイト WALLET」にも即反映されます。</p>
+      <div class="row" style="margin-bottom:10px">
+        <button id="addUserBtn" class="btn btn-primary" type="button">＋ リスナーを追加</button>
+        <button id="copyAllBalancesBtn" class="btn btn-soft btn-sm" type="button" style="white-space:nowrap">📋 全員一覧コピー</button>
+      </div>
+      <div class="row" style="margin-bottom:10px">
+        <input id="searchUser" type="text" placeholder="🔍 名前で検索...">
+        <select id="sortUser" style="width:130px; flex-shrink:0">
+          <option value="slp">SLp残高順</option>
+          <option value="ylp">YLp残高順</option>
+          <option value="name">名前順</option>
+        </select>
+      </div>
+      <div id="userList"></div>
+    </div>
+  </section>
+
+  <!-- 手動付与・交換・両替 -->
+  <section id="tab-grant" class="hidden">
+    <div class="card">
+      <h2>対象リスナー選択</h2>
+      <select id="targetUserSelect"></select>
+      <div id="targetUserInfo" style="margin-top:8px; font-size:13px; color:var(--sub); font-weight:700"></div>
+    </div>
+
+    <div class="card">
+      <h2>⚡ クイック付与（ワンタップ）</h2>
+      <p class="desc">押すと確認ダイアログが出ます。同日の同じクイック項目重複時は警告します。</p>
+      <div class="grid2" id="adminQuickGrid"></div>
+    </div>
+
+    <div class="card">
+      <h2>⭐ 星特典付与</h2>
+      <div class="grid3" id="adminStarGrid"></div>
+    </div>
+
+    <div class="card">
+      <h2>🎁 特典交換・プリセット</h2>
+      <div class="grid2" id="adminPresetGrid"></div>
+    </div>
+
+    <div class="card">
+      <h2>🌙 よざくラピ → さくラピ両替</h2>
+      <div class="warn-box">
+        <b>注意：</b>開花レート 1 YLp = <span id="rateLabel1">3</span> SLp（片方向のみ・逆変換不可）。夜桜特別特典は 1 YLp で交換できますが、両替すると <span id="rateLabel2">3</span> SLp になります。
+      </div>
+      <div class="field">
+        <label class="lbl">両替するよざくラピ数（YLp）</label>
+        <input id="adminExQty" type="number" min="1" step="1" placeholder="例: 1">
+      </div>
+      <div class="preview"><span>両替後プレビュー：</span><b id="adminExPreview">+0 SLp</b></div>
+      <button id="adminExBtn" class="btn btn-purple" type="button">確認して両替を実行</button>
+    </div>
+
+    <div class="card">
+      <h2>✏️ 自由調整（増額・減額）</h2>
+      <div class="field">
+        <div class="seg" id="freeModeSeg">
+          <button type="button" data-v="+" aria-pressed="true">＋ 増やす（付与）</button>
+          <button type="button" data-v="-" aria-pressed="false">－ 減らす（利用）</button>
+        </div>
+      </div>
+      <div class="field">
+        <div class="seg purple" id="freeCurSeg">
+          <button type="button" data-v="SLp" aria-pressed="true">さくラピ (SLp)</button>
+          <button type="button" data-v="YLp" aria-pressed="false">よざくラピ (YLp)</button>
+        </div>
+      </div>
+      <div class="field">
+        <label class="lbl">数量（1以上の整数）</label>
+        <input id="adminFreeQty" type="number" min="1" step="1" placeholder="例: 200">
+      </div>
+      <div class="field">
+        <label class="lbl">理由メモ（必須）</label>
+        <input id="adminFreeMemo" type="text" placeholder="例: 〇〇企画優勝ボーナス">
+      </div>
+      <div class="preview"><span>反映後の残高プレビュー：</span><b id="adminFreePreview">-</b></div>
+      <button id="adminFreeBtn" class="btn btn-primary" type="button">確認して自由調整を実行</button>
+    </div>
+  </section>
+
+  <!-- 履歴 -->
+  <section id="tab-history" class="hidden">
+    <div class="card">
+      <h2>📒 通帳履歴・取消</h2>
+      <p class="desc">間違えた取引は「取消」から逆取引として記録し、残高を戻せます。</p>
+      <div class="row" style="margin-bottom:8px">
+        <select id="histUserFilter"></select>
+        <select id="histCurFilter" style="width:120px; flex-shrink:0">
+          <option value="ALL">全通貨</option>
+          <option value="SLp">SLp</option>
+          <option value="YLp">YLp</option>
+        </select>
+      </div>
+      <input id="histSearch" type="text" placeholder="🔍 内容・理由で絞り込み..." style="margin-bottom:10px">
+      <div id="histList"></div>
+    </div>
+  </section>
+
+  <!-- 設定（項目の追加・編集・削除・金額変更） -->
+  <section id="tab-settings" class="hidden">
+    <div class="card">
+      <h2>⚙️ ルール・項目・金額設定</h2>
+      <p class="desc">ここで追加・削除・金額変更した内容は、リスナーの申請ページにもリアルタイムで即反映されます🌸</p>
+      <div class="field">
+        <label class="lbl">開花レート（1 YLp = 何 SLp）</label>
+        <input id="setRate" type="number" min="1" step="1">
+      </div>
+
+      <h3 style="font-size:14.5px; margin:16px 0 8px; color:var(--pink)">⚡ クイック報告の項目（追加・編集・削除）</h3>
+      <div id="setQuickList"></div>
+      <div style="background:#140d12; border:1px dashed var(--line); border-radius:12px; padding:10px; margin:8px 0 14px">
+        <div style="font-size:12px; font-weight:800; color:var(--sub); margin-bottom:6px">＋ 新しいクイック報告を追加</div>
+        <div class="row" style="margin-bottom:6px">
+          <input id="addQuickLabel" type="text" placeholder="項目名（例: 初見さん歓迎！）" style="flex:1">
+          <input id="addQuickSub" type="text" placeholder="補足説明（任意）" style="flex:1">
+        </div>
+        <div class="row">
+          <input id="addQuickAmt" type="number" value="100" style="width:95px" placeholder="数量">
+          <select id="addQuickCur" style="width:90px">
+            <option value="SLp">SLp</option>
+            <option value="YLp">YLp</option>
+          </select>
+          <button id="addQuickBtn" class="btn btn-soft btn-sm" type="button" style="flex:1">＋ 追加</button>
+        </div>
+      </div>
+
+      <h3 style="font-size:14.5px; margin:16px 0 8px; color:#fbbf24">⭐ 星特典の金額（SLp）</h3>
+      <div id="setStarList"></div>
+
+      <h3 style="font-size:14.5px; margin:16px 0 8px; color:#d8b4fe">🎁 特典交換・ボーナスの項目（追加・編集・削除）</h3>
+      <p style="font-size:11.5px; color:var(--sub); margin:0 0 8px">※特典交換はマイナス（例: -300）、企画ボーナス等はプラス（例: 200）で入力してね。</p>
+      <div id="setTokutenList"></div>
+      <div style="background:#140d12; border:1px dashed var(--line); border-radius:12px; padding:10px; margin:8px 0 14px">
+        <div style="font-size:12px; font-weight:800; color:var(--sub); margin-bottom:6px">＋ 新しい特典・ボーナスを追加</div>
+        <div class="row" style="margin-bottom:6px">
+          <input id="addTokutenLabel" type="text" placeholder="特典名（例: 特別ボイス）" style="flex:1">
+          <input id="addTokutenSub" type="text" placeholder="説明（例: 特典交換）" style="flex:1">
+        </div>
+        <div class="row">
+          <input id="addTokutenAmt" type="number" value="-300" style="width:95px" placeholder="数量">
+          <select id="addTokutenCur" style="width:90px">
+            <option value="SLp">SLp</option>
+            <option value="YLp">YLp</option>
+          </select>
+          <button id="addTokutenBtn" class="btn btn-soft btn-sm" type="button" style="flex:1">＋ 追加</button>
+        </div>
+      </div>
+
+      <button id="saveSettingsBtn" class="btn btn-primary" type="button" style="margin-top:6px">💾 変更内容を保存して公開ページへ反映</button>
+    </div>
+
+    <div class="card">
+      <h2>💾 JSONバックアップ・復元</h2>
+      <p class="desc">万が一のために、現在の残高・履歴データをJSON形式で保存・復元できます。</p>
+      <button id="exportBackupBtn" class="btn btn-soft" type="button" style="margin-bottom:10px">📋 バックアップJSONをコピー</button>
+      <button id="downloadBackupBtn" class="btn btn-soft" type="button" style="margin-bottom:12px">📥 JSONファイルとして保存</button>
+      <div class="field">
+        <label class="lbl">JSONテキストを貼り付けて復元</label>
+        <textarea id="importBackupText" rows="4" placeholder="ここにバックアップJSONを貼り付け..."></textarea>
+      </div>
+      <button id="restoreTextBtn" class="btn btn-purple" type="button" style="margin-bottom:10px">テキストから復元する</button>
+      <label class="btn btn-soft" style="cursor:pointer">
+        📂 JSONファイルを選んで復元
+        <input id="restoreFileInput" type="file" accept="application/json" class="hidden">
+      </label>
+    </div>
+  </section>
+</div>
+
+<!-- 確認ダイアログ -->
+<div class="overlay" id="modalOverlay">
+  <div class="sheet">
+    <h3 id="modalTitle">確認</h3>
+    <p id="modalSub" style="text-align:center; font-size:13px; color:var(--sub); margin:0 0 10px"></p>
+    <div id="modalWarn" class="warn-box hidden"></div>
+    <div id="modalInputWrap" class="field hidden">
+      <input id="modalTextInput" type="text" placeholder="IRIAMの表示名">
+    </div>
+    <div id="modalRows" class="confirm-rows hidden"></div>
+    <button id="modalOkBtn" class="btn btn-primary" type="button" style="margin-bottom:8px">実行する</button>
+    <button id="modalCancelBtn" class="btn btn-soft" type="button">キャンセル</button>
+  </div>
+</div>
+
+<!-- テキストコピー用モーダル -->
+<div class="overlay" id="copyOverlay">
+  <div class="sheet">
+    <h3 id="copyModalTitle">残高お知らせ文</h3>
+    <p style="text-align:center; font-size:12.5px; color:var(--sub); margin:0 0 10px">コピーしてリスナーさんへ送れます。</p>
+    <textarea id="copyModalText" rows="7" readonly style="margin-bottom:12px; font-family:monospace"></textarea>
+    <button id="copyModalDoBtn" class="btn btn-primary" type="button" style="margin-bottom:8px">テキストをコピーする</button>
+    <button id="copyModalCloseBtn" class="btn btn-soft" type="button">閉じる</button>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+import { getFirestore, collection, doc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyB7lOJSD5WxrgJ2Sd-QVrbYZScmzdbyIOo",
+  authDomain: "sakurabank9.firebaseapp.com",
+  projectId: "sakurabank9",
+  storageBucket: "sakurabank9.firebasestorage.app",
+  messagingSenderId: "689812046037",
+  appId: "1:689812046037:web:5c31a2561739ec8e47e25c",
+  measurementId: "G-YJ1YF529NH"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const USERS_COL = collection(db, "sakura_bank_users");
+const REQUESTS_COL = collection(db, "sakura_bank_requests");
+const HISTORY_COL = collection(db, "sakura_bank_history");
+const SETTINGS_DOC = doc(db, "sakura_bank_settings", "main");
+
+function defaultSettings(){
+  return {
+    rate: 3,
+    quick: [
+      { id:"q1", label:"入室したよ！", sub:"配信を見に来た報告", amount:100, cur:"SLp" },
+      { id:"q2", label:"ギフト応援！", sub:"枠盛り上げ報告", amount:300, cur:"SLp" },
+      { id:"q3", label:"拡散シェア！", sub:"タグ・ポスト報告", amount:200, cur:"SLp" },
+      { id:"q4", label:"プラ日・ランクアップ！", sub:"大事な日の応援報告", amount:1, cur:"YLp" },
+      { id:"q5", label:"誕生日・誕生日枠お祝い！", sub:"特別な日のお祝い報告", amount:1, cur:"YLp" },
+      { id:"q6", label:"ガチイベ・ラスラン！", sub:"イベント最終日の応援報告", amount:1, cur:"YLp" }
+    ],
+    stars: [
+      { star:1, amount:100 },
+      { star:2, amount:200 },
+      { star:3, amount:500 },
+      { star:4, amount:1000 },
+      { star:5, amount:1000 }
+    ],
+    tokuten: [
+      { id:"t1", label:"アイコンリング", sub:"特典交換", amount:-300, cur:"SLp" },
+      { id:"t2", label:"ボイス・歌唱", sub:"特典交換", amount:-500, cur:"SLp" },
+      { id:"t3", label:"アイコン作成", sub:"特典交換", amount:-1500, cur:"SLp" },
+      { id:"t4", label:"夜桜特別特典", sub:"よざくラピ専用の特別特典", amount:-1, cur:"YLp" },
+      { id:"t5", label:"企画ボーナス", sub:"企画でもらえるボーナス", amount:200, cur:"SLp" }
+    ]
+  };
+}
+
+let users = [];
+let requests = [];
+let history = [];
+let settings = defaultSettings();
+let selectedUserId = "";
+let freeSign = "+";
+let freeCur = "SLp";
+
+function $(id){ return document.getElementById(id); }
+function fmt(n){ return Number(n || 0).toLocaleString("ja-JP"); }
+function signed(n){ return (n > 0 ? "+" : "") + fmt(n); }
+function pad(n){ return (n < 10 ? "0" : "") + n; }
+function nowStr(){
+  const d = new Date();
+  return `${d.getFullYear()}/${pad(d.getMonth()+1)}/${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+function todayPrefix(){
+  const d = new Date();
+  return `${d.getFullYear()}/${pad(d.getMonth()+1)}/${pad(d.getDate())}`;
+}
+
+function toast(msg){
+  const el = $("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(()=> el.classList.remove("show"), 2400);
+}
+
+function copyText(text){
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  ta.setSelectionRange(0, text.length);
+  try{ document.execCommand("copy"); }catch(e){}
+  document.body.removeChild(ta);
+}
+
+function openCopyModal(title, text){
+  $("copyModalTitle").textContent = title;
+  $("copyModalText").value = text;
+  $("copyOverlay").classList.add("show");
+}
+$("copyModalDoBtn").addEventListener("click", ()=>{
+  copyText($("copyModalText").value);
+  toast("コピーしました🌸");
+});
+$("copyModalCloseBtn").addEventListener("click", ()=> $("copyOverlay").classList.remove("show"));
+
+/* Realtime Listeners */
+onSnapshot(USERS_COL, (snap) => {
+  const b = $("cloudBadge");
+  b.textContent = "● リアルタイム同期中";
+  b.classList.remove("wait");
+  users = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  renderAll();
+}, (err) => {
+  console.error(err);
+  $("cloudBadge").textContent = "● 接続エラー";
+});
+
+onSnapshot(REQUESTS_COL, (snap) => {
+  requests = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  renderAll();
+}, (err) => console.error(err));
+
+onSnapshot(HISTORY_COL, (snap) => {
+  history = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+    .sort((a,b) => (b.createdAt || 0) - (a.createdAt || 0));
+  renderHistory();
+}, (err) => console.error(err));
+
+onSnapshot(SETTINGS_DOC, (snap) => {
+  if (snap.exists()) {
+    settings = { ...defaultSettings(), ...snap.data() };
+    renderGrantTab();
+    renderSettings();
+  }
+}, (err) => console.error(err));
+
+/* Modal helper */
+function showModal({ title, sub="", warn="", rows=null, showInput=false, inputVal="", okText="実行する", isDanger=false }){
+  return new Promise(resolve=>{
+    $("modalTitle").textContent = title;
+    $("modalSub").textContent = sub;
+    const wEl = $("modalWarn");
+    if(warn){ wEl.textContent = warn; wEl.classList.remove("hidden"); }
+    else{ wEl.classList.add("hidden"); }
+
+    const inWrap = $("modalInputWrap");
+    const inEl = $("modalTextInput");
+    if(showInput){
+      inWrap.classList.remove("hidden");
+      inEl.value = inputVal;
+      setTimeout(()=> inEl.focus(), 50);
+    }else{
+      inWrap.classList.add("hidden");
+    }
+
+    const rWrap = $("modalRows");
+    rWrap.innerHTML = "";
+    if(rows && rows.length){
+      rWrap.classList.remove("hidden");
+      rows.forEach(([k, v])=>{
+        const div = document.createElement("div");
+        div.className = "crow";
+        div.innerHTML = `<span></span><span></span>`;
+        div.children[0].textContent = k;
+        div.children[1].textContent = v;
+        rWrap.appendChild(div);
+      });
+    }else{
+      rWrap.classList.add("hidden");
+    }
+
+    const okBtn = $("modalOkBtn");
+    okBtn.textContent = okText;
+    okBtn.className = isDanger ? "btn btn-danger" : "btn btn-primary";
+
+    $("modalOverlay").classList.add("show");
+    const close = (res)=>{
+      $("modalOverlay").classList.remove("show");
+      okBtn.onclick = null;
+      $("modalCancelBtn").onclick = null;
+      resolve(res);
+    };
+    okBtn.onclick = ()=> close(showInput ? inEl.value.trim() : true);
+    $("modalCancelBtn").onclick = ()=> close(null);
+  });
+}
+
+function makeBalanceNotice(user){
+  const items = settings.tokuten.filter(t => t.amount < 0).map(t => ({
+    label: t.label, need: Math.abs(t.amount), cur: t.cur
+  }));
+  let nextLine = "すべての特典と交換できます！";
+  const slpTargets = items.filter(x => x.cur === "SLp").sort((a,b)=>a.need-b.need);
+  const nextSlp = slpTargets.find(x => (user.slp||0) < x.need);
+  const ylpTarget = items.find(x => x.cur === "YLp");
+
+  if(nextSlp){
+    nextLine = `次の特典「${nextSlp.label}」まであと ${fmt(nextSlp.need - (user.slp||0))} SLp です🌸`;
+  }else if(ylpTarget && (user.ylp||0) < ylpTarget.need){
+    nextLine = `「${ylpTarget.label}」まであと ${fmt(ylpTarget.need - (user.ylp||0))} YLp です🌙`;
+  }
+
+  return [
+    "【さくらBANK残高】",
+    `名前: ${user.name}`,
+    `さくラピ: ${fmt(user.slp||0)} SLp`,
+    `よざくラピ: ${fmt(user.ylp||0)} YLp`,
+    `更新日時: ${nowStr()}`,
+    nextLine
+  ].join("\n");
+}
+
+async function applyTransaction({ userId, kind, label, slpDelta=0, ylpDelta=0, memo="", reqId="" }){
+  const user = users.find(u => u.id === userId);
+  if(!user) return false;
+  const curSlp = user.slp || 0;
+  const curYlp = user.ylp || 0;
+  if(curSlp + slpDelta < 0 || curYlp + ylpDelta < 0){
+    toast("残高が不足しているため実行できません");
+    return false;
+  }
+  const nextSlp = curSlp + slpDelta;
+  const nextYlp = curYlp + ylpDelta;
+  const dt = nowStr();
+
+  await updateDoc(doc(db, "sakura_bank_users", user.id), {
+    slp: nextSlp,
+    ylp: nextYlp,
+    updatedAt: dt
+  });
+
+  await addDoc(HISTORY_COL, {
+    userId: user.id,
+    userName: user.name,
+    kind,
+    label,
+    slpDelta,
+    ylpDelta,
+    afterSlp: nextSlp,
+    afterYlp: nextYlp,
+    memo,
+    reqId,
+    date: dt,
+    createdAt: Date.now(),
+    reversed: false
+  });
+  return { ...user, slp: nextSlp, ylp: nextYlp };
+}
+
+/* Tabs */
+document.querySelectorAll(".tab").forEach(btn=>{
+  btn.addEventListener("click", ()=>{
+    document.querySelectorAll(".tab").forEach(b=> b.classList.remove("active"));
+    btn.classList.add("active");
+    const t = btn.dataset.tab;
+    ["pending","home","grant","history","settings"].forEach(id=>{
+      $("tab-"+id).classList.toggle("hidden", id !== t);
+    });
+  });
+});
+
+function renderAll(){
+  const pending = requests.filter(r => r.status === "pending")
+    .sort((a,b) => (a.createdAt || 0) - (b.createdAt || 0));
+
+  $("statPending").innerHTML = `${pending.length}<small>件</small>`;
+  $("statUsers").innerHTML = `${users.length}<small>人</small>`;
+  const totSlp = users.reduce((s,u)=> s + (u.slp||0), 0);
+  const totYlp = users.reduce((s,u)=> s + (u.ylp||0), 0);
+  $("statSlp").innerHTML = `${fmt(totSlp)}<small>SLp</small>`;
+  $("statYlp").innerHTML = `${fmt(totYlp)}<small>YLp</small>`;
+
+  const pBadge = $("pendingBadge");
+  if(pending.length > 0){
+    pBadge.textContent = pending.length;
+    pBadge.classList.remove("hidden");
+  }else{
+    pBadge.classList.add("hidden");
+  }
+
+  renderPending(pending);
+  renderUsers();
+  renderGrantTab();
+  renderHistory();
+}
+
+/* Pending & Batch Approval */
+async function approveSingleRequest(p){
+  let user = users.find(u => (u.name||"").trim() === (p.name||"").trim());
+  const curSlp = user ? (user.slp || 0) : 0;
+  const curYlp = user ? (user.ylp || 0) : 0;
+  const nextSlp = curSlp + (p.slpDelta || 0);
+  const nextYlp = curYlp + (p.ylpDelta || 0);
+
+  if(nextSlp < 0 || nextYlp < 0){
+    toast(`${p.name} の残高が不足しているためスキップしました`);
+    return null;
+  }
+
+  if(!user){
+    const newRef = await addDoc(USERS_COL, {
+      name: p.name.trim(),
+      slp: 0,
+      ylp: 0,
+      updatedAt: nowStr()
+    });
+    user = { id: newRef.id, name: p.name.trim(), slp: 0, ylp: 0 };
+    users.push(user);
+  }
+
+  const updated = await applyTransaction({
+    userId: user.id,
+    kind: p.kind,
+    label: p.kind,
+    slpDelta: p.slpDelta || 0,
+    ylpDelta: p.ylpDelta || 0,
+    memo: p.memo || "",
+    reqId: p.reqId || ""
+  });
+
+  if(updated){
+    user.slp = updated.slp;
+    user.ylp = updated.ylp;
+    await updateDoc(doc(db, "sakura_bank_requests", p.id), {
+      status: "approved",
+      approvedAt: nowStr()
+    });
+    return updated;
+  }
+  return null;
+}
+
+$("approveAllBtn").addEventListener("click", async ()=>{
+  const pending = requests.filter(r => r.status === "pending")
+    .sort((a,b) => (a.createdAt || 0) - (b.createdAt || 0));
+  if(!pending.length){ toast("承認待ちの申請はありません"); return; }
+
+  const ok = await showModal({
+    title: "全件一括承認の確認",
+    sub: `承認待ちの ${pending.length}件 をすべて承認して残高へ反映しますか？`,
+    rows: [["対象件数", `${pending.length}件`]],
+    okText: "まとめてすべて承認する"
+  });
+  if(!ok) return;
+
+  const btn = $("approveAllBtn");
+  btn.disabled = true;
+  btn.textContent = "一括承認処理中...";
+  let okCount = 0;
+  try {
+    for(const p of pending){
+      const res = await approveSingleRequest(p);
+      if(res) okCount++;
+    }
+    toast(`✨ ${okCount}件を一括承認しました！`);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "✨ 承認待ちをすべて一括承認する";
+  }
+});
+
+function renderPending(pending){
+  $("pendingListCount").textContent = pending.length;
+  const wrap = $("pendingList");
+  if(!pending.length){
+    wrap.innerHTML = `<p style="font-size:13px; color:var(--sub); text-align:center; padding:10px 0">承認待ちの申請はありません🌸</p>`;
+    return;
+  }
+
+  const groups = {};
+  pending.forEach(p => {
+    const key = (p.name || "名前なし").trim();
+    if(!groups[key]) groups[key] = [];
+    groups[key].push(p);
+  });
+
+  wrap.innerHTML = "";
+  Object.entries(groups).forEach(([name, items]) => {
+    const gDiv = document.createElement("div");
+    gDiv.className = "user-group";
+
+    const head = document.createElement("div");
+    head.className = "user-group-head";
+    head.innerHTML = `<div><strong style="font-size:15.5px"></strong> <span style="font-size:12px;color:var(--pink);font-weight:900">(${items.length}件)</span></div>
+      <button type="button" class="btn btn-primary btn-sm">この人をまとめて承認</button>`;
+    head.querySelector("strong").textContent = name;
+    head.querySelector("button").onclick = async () => {
+      const ok = await showModal({
+        title: "まとめて承認の確認",
+        sub: `${name} の申請 ${items.length}件 をすべて承認しますか？`,
+        okText: "まとめて承認する"
+      });
+      if(!ok) return;
+      let cnt = 0;
+      for(const it of items){
+        if(await approveSingleRequest(it)) cnt++;
+      }
+      toast(`${name} の ${cnt}件 を承認しました🌸`);
+    };
+    gDiv.appendChild(head);
+
+    items.forEach(p => {
+      const div = document.createElement("div");
+      div.className = "req-box";
+      let amtDisp = "";
+      if(p.slpDelta && p.ylpDelta) amtDisp = `${signed(p.ylpDelta)} YLp / ${signed(p.slpDelta)} SLp`;
+      else if(p.ylpDelta) amtDisp = `${signed(p.ylpDelta)} YLp`;
+      else amtDisp = `${signed(p.slpDelta)} SLp`;
+
+      const isMinus = (p.slpDelta < 0 && !p.ylpDelta) || (p.ylpDelta < 0 && !p.slpDelta);
+      div.innerHTML = `
+        <div class="req-head">
+          <strong style="font-size:14px"></strong>
+          <span class="req-amt ${p.ylpDelta?'ylp':''} ${isMinus?'minus':''}">${amtDisp}</span>
+        </div>
+        <div class="req-meta"></div>
+        <div class="row">
+          <button type="button" class="btn btn-soft btn-sm" style="flex:1" data-act="ok">承認</button>
+          <button type="button" class="btn btn-danger btn-sm" data-act="ng">却下</button>
+        </div>
+      `;
+      div.querySelector("strong").textContent = p.kind;
+      div.querySelector(".req-meta").textContent = `メモ: ${p.memo || "（なし）"}｜${p.date || ""}`;
+
+      div.querySelector('[data-act="ok"]').onclick = async () => {
+        const res = await approveSingleRequest(p);
+        if(res) toast(`${p.name} の申請を承認しました🌸`);
+      };
+      div.querySelector('[data-act="ng"]').onclick = async () => {
+        const ok = await showModal({
+          title: "申請の却下",
+          sub: `${p.name} の「${p.kind}」を却下しますか？`,
+          okText: "却下する", isDanger: true
+        });
+        if(!ok) return;
+        await updateDoc(doc(db, "sakura_bank_requests", p.id), { status: "rejected" });
+        toast("申請を却下しました");
+      };
+      gDiv.appendChild(div);
+    });
+
+    wrap.appendChild(gDiv);
+  });
+}
+
+/* Users list */
+function renderUsers(){
+  const q = $("searchUser").value.trim().toLowerCase();
+  const sort = $("sortUser").value;
+  let list = users.filter(u => (u.name||"").toLowerCase().includes(q));
+  if(sort === "slp") list.sort((a,b)=> (b.slp||0) - (a.slp||0) || (b.ylp||0) - (a.ylp||0));
+  else if(sort === "ylp") list.sort((a,b)=> (b.ylp||0) - (a.ylp||0) || (b.slp||0) - (a.slp||0));
+  else list.sort((a,b)=> (a.name||"").localeCompare(b.name||"", "ja"));
+
+  const wrap = $("userList");
+  if(!list.length){
+    wrap.innerHTML = `<p style="font-size:13px; color:var(--sub); text-align:center; padding:12px 0">リスナーがまだ登録されていません。</p>`;
+    return;
+  }
+  wrap.innerHTML = "";
+  list.forEach((u, idx)=>{
+    const div = document.createElement("div");
+    div.className = "listener-item";
+    const rankHtml = sort !== "name" ? `<span class="rank-badge ${idx<3?'top':''}">${idx+1}</span>` : "";
+    div.innerHTML = `
+      <div class="listener-top">
+        <div class="l-name">${rankHtml}<span></span></div>
+      </div>
+      <div class="l-bals">
+        <span class="l-slp">🌸 ${fmt(u.slp||0)} SLp</span>
+        <span class="l-ylp">🌙 ${fmt(u.ylp||0)} YLp</span>
+      </div>
+      <div class="l-actions">
+        <button type="button" class="btn btn-soft btn-sm" data-act="notice">📋 残高お知らせ文</button>
+        <button type="button" class="btn btn-soft btn-sm" data-act="grant">⚡ 付与・操作</button>
+        <button type="button" class="btn btn-soft btn-sm" data-act="edit">✏️ 名前編集</button>
+        <button type="button" class="btn btn-danger btn-sm" data-act="del">削除</button>
+      </div>
+    `;
+    div.querySelector(".l-name span:last-child").textContent = u.name;
+    div.querySelector('[data-act="notice"]').onclick = ()=> openCopyModal(`${u.name} の残高お知らせ`, makeBalanceNotice(u));
+    div.querySelector('[data-act="grant"]').onclick = ()=>{
+      selectedUserId = u.id;
+      document.querySelector('[data-tab="grant"]').click();
+      renderGrantTab();
+    };
+    div.querySelector('[data-act="edit"]').onclick = async ()=>{
+      const newName = await showModal({
+        title:"リスナー名の編集", sub:"新しいIRIAM表示名を入力してください。",
+        showInput:true, inputVal:u.name, okText:"変更を保存"
+      });
+      if(!newName) return;
+      await updateDoc(doc(db, "sakura_bank_users", u.id), { name: newName });
+      toast("名前を更新しました");
+    };
+    div.querySelector('[data-act="del"]').onclick = async ()=>{
+      const ok = await showModal({
+        title:"リスナー削除の確認",
+        sub:`「${u.name}」の残高データを削除します。元に戻せません。`,
+        rows:[["名前",u.name],["現在残高",`${fmt(u.slp||0)} SLp / ${fmt(u.ylp||0)} YLp`]],
+        okText:"削除する", isDanger:true
+      });
+      if(!ok) return;
+      await deleteDoc(doc(db, "sakura_bank_users", u.id));
+      if(selectedUserId === u.id) selectedUserId = "";
+      toast("削除しました");
+    };
+    wrap.appendChild(div);
+  });
+}
+
+$("searchUser").addEventListener("input", renderUsers);
+$("sortUser").addEventListener("change", renderUsers);
+
+$("addUserBtn").addEventListener("click", async ()=>{
+  const name = await showModal({
+    title:"新規リスナー追加", sub:"IRIAMの表示名を入力してください。",
+    showInput:true, okText:"追加する"
+  });
+  if(!name) return;
+  if(users.some(u => u.name === name)){
+    toast("同じ名前のリスナーが既に存在します");
+    return;
+  }
+  const ref = await addDoc(USERS_COL, { name, slp:0, ylp:0, updatedAt: nowStr() });
+  selectedUserId = ref.id;
+  toast(`${name} を追加しました🌸`);
+});
+
+$("copyAllBalancesBtn").addEventListener("click", ()=>{
+  if(!users.length){ toast("リスナーがいません"); return; }
+  const sorted = [...users].sort((a,b)=> (b.slp||0) - (a.slp||0) || (b.ylp||0) - (a.ylp||0));
+  const lines = [`【さくらBANK 全員残高一覧】(${nowStr()})`];
+  sorted.forEach((u, i)=>{
+    lines.push(`${i+1}. ${u.name}：${fmt(u.slp||0)} SLp / ${fmt(u.ylp||0)} YLp`);
+  });
+  copyText(lines.join("\n"));
+  toast("全員の残高一覧をコピーしました📋");
+});
+
+/* Grant / Exchange / Free */
+function getSelectedUser(){
+  if(!users.length) return null;
+  let u = users.find(x => x.id === selectedUserId);
+  if(!u){ u = users[0]; selectedUserId = u.id; }
+  return u;
+}
+
+function renderGrantTab(){
+  const sel = $("targetUserSelect");
+  sel.innerHTML = "";
+  if(!users.length){
+    sel.innerHTML = `<option value="">（先に残高一覧からリスナーを追加してください）</option>`;
+    $("targetUserInfo").textContent = "";
+    return;
+  }
+  users.forEach(u=>{
+    const opt = document.createElement("option");
+    opt.value = u.id;
+    opt.textContent = `${u.name}（${fmt(u.slp||0)} SLp / ${fmt(u.ylp||0)} YLp）`;
+    sel.appendChild(opt);
+  });
+  const cur = getSelectedUser();
+  sel.value = cur.id;
+  $("targetUserInfo").textContent = `現在残高：🌸 ${fmt(cur.slp||0)} SLp ／ 🌙 ${fmt(cur.ylp||0)} YLp`;
+
+  $("rateLabel1").textContent = settings.rate;
+  $("rateLabel2").textContent = settings.rate;
+
+  const qGrid = $("adminQuickGrid");
+  qGrid.innerHTML = "";
+  settings.quick.forEach(q=>{
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "opt-btn";
+    b.innerHTML = `<span class="tag ${q.cur==='YLp'?'ylp':''}">${signed(q.amount)} ${q.cur}</span><b></b>`;
+    b.querySelector("b").textContent = q.label;
+    b.onclick = ()=> confirmManualAction({
+      kind:"クイック付与", label:q.label,
+      slpDelta: q.cur==="SLp" ? q.amount : 0,
+      ylpDelta: q.cur==="YLp" ? q.amount : 0,
+      checkDupToday: true
+    });
+    qGrid.appendChild(b);
+  });
+
+  const sGrid = $("adminStarGrid");
+  sGrid.innerHTML = "";
+  settings.stars.forEach(s=>{
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "opt-btn";
+    b.innerHTML = `<span class="tag">+${fmt(s.amount)} SLp</span><b>☆${s.star}</b>`;
+    b.onclick = ()=> confirmManualAction({
+      kind:"星特典", label:`☆${s.star}`, slpDelta:s.amount, ylpDelta:0
+    });
+    sGrid.appendChild(b);
+  });
+
+  const pGrid = $("adminPresetGrid");
+  pGrid.innerHTML = "";
+  settings.tokuten.forEach(t=>{
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "opt-btn";
+    const cls = t.amount < 0 ? "minus" : (t.cur==="YLp"?"ylp":"");
+    b.innerHTML = `<span class="tag ${cls}">${signed(t.amount)} ${t.cur}</span><b></b>`;
+    b.querySelector("b").textContent = t.label;
+    b.onclick = ()=> confirmManualAction({
+      kind: t.amount < 0 ? "特典交換" : "ボーナス付与",
+      label: t.label,
+      slpDelta: t.cur==="SLp" ? t.amount : 0,
+      ylpDelta: t.cur==="YLp" ? t.amount : 0
+    });
+    pGrid.appendChild(b);
+  });
+  updateFreePreview();
+}
+
+$("targetUserSelect").addEventListener("change", e=>{
+  selectedUserId = e.target.value;
+  renderGrantTab();
+});
+
+async function confirmManualAction({ kind, label, slpDelta, ylpDelta, memo="", checkDupToday=false }){
+  const u = getSelectedUser();
+  if(!u){ toast("リスナーを追加してください"); return; }
+
+  const nextSlp = (u.slp||0) + slpDelta;
+  const nextYlp = (u.ylp||0) + ylpDelta;
+  if(nextSlp < 0 || nextYlp < 0){
+    toast("残高不足のため実行できません");
+    return;
+  }
+
+  let dupWarn = "";
+  if(checkDupToday){
+    const today = todayPrefix();
+    const hasDup = history.some(h =>
+      !h.reversed && h.userId === u.id && h.label === label && (h.date||"").startsWith(today)
+    );
+    if(hasDup){
+      dupWarn = `⚠️ 警告：${u.name} には本日すでに「${label}」を付与しています。重複していませんか？`;
+    }
+  }
+
+  let amtText = "";
+  if(slpDelta && ylpDelta) amtText = `${signed(ylpDelta)} YLp / ${signed(slpDelta)} SLp`;
+  else if(ylpDelta) amtText = `${signed(ylpDelta)} YLp`;
+  else amtText = `${signed(slpDelta)} SLp`;
+
+  const ok = await showModal({
+    title:`${kind}の確認`,
+    sub:"以下の内容で残高を更新しますか？",
+    warn: dupWarn,
+    rows:[
+      ["対象リスナー", u.name],
+      ["内容", label],
+      ["変動額", amtText],
+      ["反映後の残高", `${fmt(nextSlp)} SLp / ${fmt(nextYlp)} YLp`]
+    ],
+    okText:"実行する",
+    isDanger: (slpDelta < 0 && !ylpDelta) || (ylpDelta < 0 && !slpDelta)
+  });
+  if(!ok) return;
+
+  const updated = await applyTransaction({ userId:u.id, kind, label, slpDelta, ylpDelta, memo });
+  if(updated){
+    toast(`${u.name} に反映しました🌸`);
+  }
+}
+
+/* Admin Exchange */
+$("adminExQty").addEventListener("input", ()=>{
+  const n = parseInt($("adminExQty").value, 10) || 0;
+  $("adminExPreview").textContent = n > 0 ? `+${fmt(n * settings.rate)} SLp` : "+0 SLp";
+});
+$("adminExBtn").addEventListener("click", ()=>{
+  const n = parseInt($("adminExQty").value, 10);
+  if(!n || n < 1){ toast("1以上の整数を入力してください"); return; }
+  const u = getSelectedUser();
+  if(!u){ toast("リスナーを追加してください"); return; }
+  if((u.ylp||0) < n){ toast("よざくラピが不足しています"); return; }
+  confirmManualAction({
+    kind:"両替", label:`よざくラピ→さくラピ両替（${n} YLp → ${n*settings.rate} SLp）`,
+    slpDelta: n * settings.rate, ylpDelta: -n,
+    memo:`開花レート 1 YLp = ${settings.rate} SLp`
+  });
+  $("adminExQty").value = "";
+  $("adminExPreview").textContent = "+0 SLp";
+});
+
+/* Admin Free Adjust */
+function wireSeg(id, cb){
+  const box = $(id);
+  box.addEventListener("click", e=>{
+    const btn = e.target.closest("button"); if(!btn) return;
+    box.querySelectorAll("button").forEach(b=> b.setAttribute("aria-pressed", b===btn?"true":"false"));
+    cb(btn.dataset.v);
+    updateFreePreview();
+  });
+}
+wireSeg("freeModeSeg", v => freeSign = v);
+wireSeg("freeCurSeg", v => freeCur = v);
+
+function updateFreePreview(){
+  const u = getSelectedUser();
+  const qty = parseInt($("adminFreeQty").value, 10);
+  if(!u || !qty || qty < 1){ $("adminFreePreview").textContent = "-"; return; }
+  const delta = freeSign === "+" ? qty : -qty;
+  const nSlp = (u.slp||0) + (freeCur === "SLp" ? delta : 0);
+  const nYlp = (u.ylp||0) + (freeCur === "YLp" ? delta : 0);
+  if(nSlp < 0 || nYlp < 0){
+    $("adminFreePreview").textContent = "⚠️ 残高不足（実行不可）";
+  }else{
+    $("adminFreePreview").textContent = `${fmt(nSlp)} SLp / ${fmt(nYlp)} YLp`;
+  }
+}
+$("adminFreeQty").addEventListener("input", updateFreePreview);
+
+$("adminFreeBtn").addEventListener("click", ()=>{
+  const qty = parseInt($("adminFreeQty").value, 10);
+  const memo = $("adminFreeMemo").value.trim();
+  if(!qty || qty < 1){ toast("1以上の数量を入力してください"); return; }
+  if(!memo){ toast("理由メモは必須です"); return; }
+  const delta = freeSign === "+" ? qty : -qty;
+  confirmManualAction({
+    kind:"自由調整", label:memo,
+    slpDelta: freeCur==="SLp" ? delta : 0,
+    ylpDelta: freeCur==="YLp" ? delta : 0,
+    memo
+  });
+  $("adminFreeQty").value = "";
+  $("adminFreeMemo").value = "";
+  updateFreePreview();
+});
+
+/* History & Reverse */
+function renderHistory(){
+  const uSel = $("histUserFilter");
+  const curVal = uSel.value;
+  uSel.innerHTML = `<option value="ALL">全員の履歴</option>`;
+  users.forEach(u=>{
+    const opt = document.createElement("option");
+    opt.value = u.id; opt.textContent = u.name;
+    uSel.appendChild(opt);
+  });
+  if([...uSel.options].some(o=>o.value===curVal)) uSel.value = curVal;
+
+  const fUser = uSel.value;
+  const fCur = $("histCurFilter").value;
+  const fText = $("histSearch").value.trim().toLowerCase();
+
+  const list = history.filter(h=>{
+    if(fUser !== "ALL" && h.userId !== fUser) return false;
+    if(fCur === "SLp" && h.slpDelta === 0) return false;
+    if(fCur === "YLp" && h.ylpDelta === 0) return false;
+    if(fText && !(h.userName+h.label+h.memo).toLowerCase().includes(fText)) return false;
+    return true;
+  });
+
+  const wrap = $("histList");
+  if(!list.length){
+    wrap.innerHTML = `<p style="font-size:13px; color:var(--sub); text-align:center; padding:12px 0">該当する履歴がありません。</p>`;
+    return;
+  }
+  wrap.innerHTML = "";
+  list.forEach(h=>{
+    const div = document.createElement("div");
+    div.className = "hist-item";
+    let amtText = "";
+    if(h.slpDelta && h.ylpDelta) amtText = `${signed(h.ylpDelta)} YLp / ${signed(h.slpDelta)} SLp`;
+    else if(h.ylpDelta) amtText = `${signed(h.ylpDelta)} YLp`;
+    else amtText = `${signed(h.slpDelta)} SLp`;
+
+    div.innerHTML = `
+      <div style="flex:1; min-width:0">
+        <div style="font-weight:900"></div>
+        <div style="font-size:12px; color:var(--sub)"></div>
+        <div style="font-size:11.5px; color:var(--sub); margin-top:2px"></div>
+      </div>
+      <div style="text-align:right; flex-shrink:0">
+        <div style="font-weight:900; color:var(--pink)">${amtText}</div>
+        <div style="margin-top:4px"></div>
+      </div>
+    `;
+    div.children[0].children[0].textContent = `${h.userName}｜${h.label}` + (h.reversed ? "（取消済）" : "");
+    div.children[0].children[1].textContent = `${h.date}` + (h.memo && h.memo !== h.label ? `｜${h.memo}` : "");
+    div.children[0].children[2].textContent = `反映後: ${fmt(h.afterSlp)} SLp / ${fmt(h.afterYlp)} YLp`;
+
+    if(!h.reversed && h.kind !== "取引取消"){
+      const revBtn = document.createElement("button");
+      revBtn.type = "button";
+      revBtn.className = "btn btn-danger btn-sm";
+      revBtn.textContent = "取消";
+      revBtn.onclick = async ()=>{
+        const ok = await showModal({
+          title:"取引の取消（逆取引）",
+          sub:"この取引を打ち消す逆取引を記録し、残高を戻します。",
+          rows:[
+            ["対象", h.userName],
+            ["元の取引", `${h.label} (${amtText})`],
+            ["逆取引", `${signed(-h.slpDelta)} SLp / ${signed(-h.ylpDelta)} YLp`]
+          ],
+          okText:"取り消す", isDanger:true
+        });
+        if(!ok) return;
+        const res = await applyTransaction({
+          userId: h.userId, kind:"取引取消", label:`取消：${h.label}`,
+          slpDelta: -h.slpDelta, ylpDelta: -h.ylpDelta, memo:`元取引(${h.date})の取消`
+        });
+        if(res){
+          await updateDoc(doc(db, "sakura_bank_history", h.id), { reversed: true });
+          toast("逆取引を記録しました");
+        }
+      };
+      div.children[1].children[1].appendChild(revBtn);
+    }
+    wrap.appendChild(div);
+  });
+}
+$("histUserFilter").addEventListener("change", renderHistory);
+$("histCurFilter").addEventListener("change", renderHistory);
+$("histSearch").addEventListener("input", renderHistory);
+
+/* Settings: Add / Edit / Delete Items & Save */
+function syncSettingsFromInputs(){
+  const r = parseInt($("setRate").value, 10);
+  if(r && r >= 1) settings.rate = r;
+
+  $("setQuickList").querySelectorAll("[data-q-row]").forEach(row=>{
+    const idx = Number(row.dataset.qRow);
+    if(!settings.quick[idx]) return;
+    const lbl = row.querySelector("[data-f='label']").value.trim();
+    const sub = row.querySelector("[data-f='sub']").value.trim();
+    const amt = parseInt(row.querySelector("[data-f='amount']").value, 10);
+    const cur = row.querySelector("[data-f='cur']").value;
+    if(lbl) settings.quick[idx].label = lbl;
+    settings.quick[idx].sub = sub;
+    if(!isNaN(amt)) settings.quick[idx].amount = amt;
+    settings.quick[idx].cur = cur;
+  });
+
+  $("setStarList").querySelectorAll("input").forEach(inp=>{
+    const v = parseInt(inp.value, 10);
+    if(!isNaN(v)) settings.stars[inp.dataset.idx].amount = v;
+  });
+
+  $("setTokutenList").querySelectorAll("[data-t-row]").forEach(row=>{
+    const idx = Number(row.dataset.tRow);
+    if(!settings.tokuten[idx]) return;
+    const lbl = row.querySelector("[data-f='label']").value.trim();
+    const sub = row.querySelector("[data-f='sub']").value.trim();
+    const amt = parseInt(row.querySelector("[data-f='amount']").value, 10);
+    const cur = row.querySelector("[data-f='cur']").value;
+    if(lbl) settings.tokuten[idx].label = lbl;
+    settings.tokuten[idx].sub = sub;
+    if(!isNaN(amt)) settings.tokuten[idx].amount = amt;
+    settings.tokuten[idx].cur = cur;
+  });
+}
+
+function renderSettings(){
+  $("setRate").value = settings.rate;
+
+  const qWrap = $("setQuickList");
+  qWrap.innerHTML = "";
+  settings.quick.forEach((q, i)=>{
+    const box = document.createElement("div");
+    box.dataset.qRow = i;
+    box.style.cssText = "background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:9px;margin-bottom:8px";
+    box.innerHTML = `
+      <div class="row" style="margin-bottom:6px">
+        <input type="text" data-f="label" placeholder="項目名" style="flex:1">
+        <input type="text" data-f="sub" placeholder="補足説明" style="flex:1">
+      </div>
+      <div class="row">
+        <input type="number" data-f="amount" style="width:90px" value="${q.amount}">
+        <select data-f="cur" style="width:88px">
+          <option value="SLp" ${q.cur==="SLp"?"selected":""}>SLp</option>
+          <option value="YLp" ${q.cur==="YLp"?"selected":""}>YLp</option>
+        </select>
+        <button type="button" class="btn btn-danger btn-sm" style="margin-left:auto">🗑️ 削除</button>
+      </div>`;
+    box.querySelector("[data-f='label']").value = q.label || "";
+    box.querySelector("[data-f='sub']").value = q.sub || "";
+    box.querySelector("button").onclick = async () => {
+      if(settings.quick.length <= 1){ toast("最低1つは残してね"); return; }
+      syncSettingsFromInputs();
+      settings.quick.splice(i, 1);
+      await setDoc(SETTINGS_DOC, settings);
+      renderSettings();
+      renderGrantTab();
+      toast("クイック項目を削除しました");
+    };
+    qWrap.appendChild(box);
+  });
+
+  const sWrap = $("setStarList");
+  sWrap.innerHTML = "";
+  settings.stars.forEach((s, i)=>{
+    const row = document.createElement("div");
+    row.className = "row"; row.style.marginBottom = "6px";
+    row.innerHTML = `<span style="flex:1; font-size:13px; font-weight:700">☆${s.star}</span>
+      <input type="number" style="width:95px" value="${s.amount}" data-idx="${i}">
+      <span style="width:36px; font-size:12px; font-weight:900">SLp</span>`;
+    sWrap.appendChild(row);
+  });
+
+  const tWrap = $("setTokutenList");
+  tWrap.innerHTML = "";
+  settings.tokuten.forEach((t, i)=>{
+    const box = document.createElement("div");
+    box.dataset.tRow = i;
+    box.style.cssText = "background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:9px;margin-bottom:8px";
+    box.innerHTML = `
+      <div class="row" style="margin-bottom:6px">
+        <input type="text" data-f="label" placeholder="特典名" style="flex:1">
+        <input type="text" data-f="sub" placeholder="説明" style="flex:1">
+      </div>
+      <div class="row">
+        <input type="number" data-f="amount" style="width:90px" value="${t.amount}">
+        <select data-f="cur" style="width:88px">
+          <option value="SLp" ${t.cur==="SLp"?"selected":""}>SLp</option>
+          <option value="YLp" ${t.cur==="YLp"?"selected":""}>YLp</option>
+        </select>
+        <button type="button" class="btn btn-danger btn-sm" style="margin-left:auto">🗑️ 削除</button>
+      </div>`;
+    box.querySelector("[data-f='label']").value = t.label || "";
+    box.querySelector("[data-f='sub']").value = t.sub || "";
+    box.querySelector("button").onclick = async () => {
+      syncSettingsFromInputs();
+      settings.tokuten.splice(i, 1);
+      await setDoc(SETTINGS_DOC, settings);
+      renderSettings();
+      renderGrantTab();
+      toast("特典項目を削除しました");
+    };
+    tWrap.appendChild(box);
+  });
+}
+
+$("addQuickBtn").addEventListener("click", async ()=>{
+  const label = $("addQuickLabel").value.trim();
+  const sub = $("addQuickSub").value.trim();
+  const amount = parseInt($("addQuickAmt").value, 10);
+  const cur = $("addQuickCur").value;
+  if(!label){ toast("項目名を入力してね"); return; }
+  if(isNaN(amount) || amount === 0){ toast("数量を入力してね"); return; }
+  syncSettingsFromInputs();
+  settings.quick.push({ id: "q" + Date.now(), label, sub, amount, cur });
+  $("addQuickLabel").value = "";
+  $("addQuickSub").value = "";
+  await setDoc(SETTINGS_DOC, settings);
+  renderSettings();
+  renderGrantTab();
+  toast(`「${label}」を追加しました🌸`);
+});
+
+$("addTokutenBtn").addEventListener("click", async ()=>{
+  const label = $("addTokutenLabel").value.trim();
+  const sub = $("addTokutenSub").value.trim() || "特典交換";
+  const amount = parseInt($("addTokutenAmt").value, 10);
+  const cur = $("addTokutenCur").value;
+  if(!label){ toast("特典名を入力してね"); return; }
+  if(isNaN(amount) || amount === 0){ toast("数量を入力してね"); return; }
+  syncSettingsFromInputs();
+  settings.tokuten.push({ id: "t" + Date.now(), label, sub, amount, cur });
+  $("addTokutenLabel").value = "";
+  $("addTokutenSub").value = "";
+  await setDoc(SETTINGS_DOC, settings);
+  renderSettings();
+  renderGrantTab();
+  toast(`「${label}」を追加しました🎁`);
+});
+
+$("saveSettingsBtn").addEventListener("click", async ()=>{
+  syncSettingsFromInputs();
+  await setDoc(SETTINGS_DOC, settings);
+  renderSettings();
+  renderGrantTab();
+  toast("設定を保存して公開ページにも反映しました🌸");
+});
+
+/* Backup & Restore */
+function buildBackupObj(){
+  return { rate: settings.rate, users, history, quick: settings.quick, stars: settings.stars, tokuten: settings.tokuten };
+}
+$("exportBackupBtn").addEventListener("click", ()=>{
+  copyText(JSON.stringify(buildBackupObj(), null, 2));
+  toast("バックアップJSONをコピーしました📋");
+});
+$("downloadBackupBtn").addEventListener("click", ()=>{
+  const blob = new Blob([JSON.stringify(buildBackupObj(), null, 2)], { type:"application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `sakuraBANK_backup_${todayPrefix().replace(/\//g,"")}.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+
+async function restoreFromJson(raw){
+  try{
+    const parsed = JSON.parse(raw);
+    if(!parsed || !Array.isArray(parsed.users)) throw new Error("invalid");
+    for(const u of parsed.users){
+      if(!u.name) continue;
+      const existing = users.find(x => x.name === u.name);
+      if(existing){
+        await updateDoc(doc(db, "sakura_bank_users", existing.id), {
+          slp: Number(u.slp)||0, ylp: Number(u.ylp)||0, updatedAt: nowStr()
+        });
+      }else{
+        await addDoc(USERS_COL, {
+          name: u.name, slp: Number(u.slp)||0, ylp: Number(u.ylp)||0, updatedAt: nowStr()
+        });
+      }
+    }
+    toast("バックアップから復元しました🌸");
+  }catch(e){
+    toast("JSONの形式が正しくありません");
+  }
+}
+$("restoreTextBtn").addEventListener("click", ()=> restoreFromJson($("importBackupText").value.trim()));
+$("restoreFileInput").addEventListener("change", e=>{
+  const f = e.target.files && e.target.files[0];
+  if(!f) return;
+  const reader = new FileReader();
+  reader.onload = ()=> restoreFromJson(reader.result);
+  reader.readAsText(f);
+});
+
+renderSettings();
+renderAll();
+</script>
+</body>
+</html>
